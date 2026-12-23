@@ -1,4 +1,8 @@
 /* Unified SideRays canvas + site-spb table, form & responsive layout */
+html {
+  color-scheme: dark;
+}
+
 html, body {
   background-color: #0E1117 !important;
 }
@@ -88,6 +92,9 @@ table tbody tr:hover {
 }
 
 /* Unified Forms & Inputs (from site-spb/src/styles/dark-preview.css) */
+main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+main select,
+main textarea,
 form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 form select,
 form textarea,
@@ -100,12 +107,22 @@ input[type="search"] {
   transition: border-color 150ms ease-out, background-color 150ms ease-out;
 }
 
+select option {
+  background-color: #141923 !important;
+  color: #ffffff !important;
+}
+
+main input::placeholder,
+main textarea::placeholder,
 form input::placeholder,
 form textarea::placeholder,
 input[type="search"]::placeholder {
   color: rgba(255, 255, 255, 0.45) !important;
 }
 
+main input:focus,
+main select:focus,
+main textarea:focus,
 form input:focus,
 form select:focus,
 form textarea:focus,
