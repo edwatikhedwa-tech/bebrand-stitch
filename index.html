@@ -341,99 +341,80 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Risk Scenarios & Pre-Filing Diagnostic Section (Non-duplicating replacement for Calculator) -->
+      <!-- Real Practice Cases & Scenarios (2x2 Grid) -->
       <section id="scenarios" class="border-b border-outline-variant bg-background">
         <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
-          <div class="flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Типовые ситуации</span>
-            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Когда защита нужна уже сейчас</h2>
-            <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">Выберите вашу ситуацию — покажем главный риск и как мы решаем задачу до подачи заявки или в споре.</p>
+          <div class="flex items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Реальная практика и сценарии</span>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Когда защита нужна уже сейчас</h2>
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">Типовые ситуации из практики по маркетплейсам, Роспатенту и Суду по интеллектуальным правам — с цифрами и решением.</p>
+            </div>
+            <a href="#hero-check" class="shrink-0 inline-flex items-center justify-center bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:opacity-90 transition-opacity duration-state-change">
+              <span data-design-text-token="label-lg">Разобрать вашу ситуацию</span>
+            </a>
           </div>
 
-          <div class="grid grid-cols-12 gap-gutter-xl items-stretch">
-            <!-- Left: Interactive Scenario Selector & Detail -->
-            <div class="col-span-7 flex flex-col gap-gutter-md">
-              <div class="grid grid-cols-2 gap-gutter-sm" role="tablist" aria-label="Сценарии защиты бизнеса">
-                <button type="button" data-scenario="0" class="scenario-tab text-left px-gutter-md py-gutter-md rounded-md border border-secondary bg-surface-container-high flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change">
-                  <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">01 · Маркетплейсы</span>
-                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Выход на WB и Ozon</span>
-                </button>
-                <button type="button" data-scenario="1" class="scenario-tab text-left px-gutter-md py-gutter-md rounded-md border border-outline-variant bg-surface-container-low hover:bg-surface-container flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change">
-                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">02 · Роспатент</span>
-                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Риск отказа по сходству</span>
-                </button>
-                <button type="button" data-scenario="2" class="scenario-tab text-left px-gutter-md py-gutter-md rounded-md border border-outline-variant bg-surface-container-low hover:bg-surface-container flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change">
-                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">03 · Споры</span>
-                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Претензия от конкурента</span>
-                </button>
-                <button type="button" data-scenario="3" class="scenario-tab text-left px-gutter-md py-gutter-md rounded-md border border-outline-variant bg-surface-container-low hover:bg-surface-container flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change">
-                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">04 · Масштаб и IT</span>
-                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Франшиза или реестр ПО</span>
-                </button>
-              </div>
-
-              <article class="flex-1 bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-                <div class="flex flex-col gap-gutter-md">
-                  <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-                    <span class="font-label text-label-sm uppercase tracking-wider text-primary" data-design-text-token="label-sm">Главный риск</span>
-                    <p id="scenario-risk" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Конкуренты копируют карточки и логотип или блокируют ваш магазин жалобой правообладателя.</p>
-                  </div>
-
-                  <div class="flex flex-col gap-gutter-xs">
-                    <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Как закрываем задачу</span>
-                    <p id="scenario-action" class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">Проверяем бренд до отгрузки партии, подаём заявку для кабинета селлера, снимаем неправомерные блокировки и закрываем карточки подражателей.</p>
-                  </div>
-                </div>
-
-                <div class="border-t border-outline-variant pt-gutter-md flex items-center justify-between gap-gutter-md">
-                  <span id="scenario-result" class="font-label text-label-lg text-success" data-design-text-token="label-lg">Итог: защищённые карточки и приоритет на бренд</span>
-                  <a href="#hero-check" class="shrink-0 font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Разобрать ситуацию →</a>
-                </div>
-              </article>
-            </div>
-
-            <!-- Right: What You Get in the Free 1-Day Check -->
-            <div class="col-span-5 bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-lg">
-                <div class="flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Бесплатно за 1 день</span>
-                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Что вы получите в первичном отчёте</h3>
-                </div>
-
-                <ul class="flex flex-col gap-gutter-md divide-y divide-outline-variant">
-                  <li class="flex items-start gap-gutter-sm pt-gutter-xs">
-                    <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
-                    <div class="flex flex-col gap-gutter-xs">
-                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Список похожих знаков</span>
-                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Покажем зарегистрированные бренды и свежие заявки ФИПС, которые могут помешать.</span>
-                    </div>
-                  </li>
-                  <li class="flex items-start gap-gutter-sm pt-gutter-md">
-                    <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
-                    <div class="flex flex-col gap-gutter-xs">
-                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Классы МКТУ под ваш бизнес</span>
-                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Отберём только нужные классы товаров и услуг, чтобы не переплачивать за лишние.</span>
-                    </div>
-                  </li>
-                  <li class="flex items-start gap-gutter-sm pt-gutter-md">
-                    <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
-                    <div class="flex flex-col gap-gutter-xs">
-                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">План доработки при риске</span>
-                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Если найдём конфликт — подскажем, как изменить написание или усилить графику.</span>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
+          <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-sm">
-                <a href="#hero-check" class="w-full inline-flex items-center justify-center bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-md rounded hover:opacity-90 transition-opacity duration-state-change">
-                  <span data-design-text-token="label-lg">Получить отчёт бесплатно</span>
-                </a>
-                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                  Без спама и навязанных договоров — решение о подаче принимаете после отчёта.
-                </p>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-secondary tabular-nums">01 · Маркетплейсы (WB / Ozon)</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">ст. 1515, 1253.1 ГК РФ</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface">Блокировка карточки через «Цифровой арбитраж»</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Конкурент или «патентный тролль» жалуется правообладателю площадки — маркетплейс скрывает товар, чтобы не отвечать как соучастник, а убытки несёт селлер.</p>
               </div>
-            </div>
+              <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-secondary">Как решается</span>
+                <p class="font-body text-body-md text-on-surface">Доказываем отсутствие смешения или аннулируем недобросовестный знак; при незаконной блокировке взыскивают упущенную выгоду (в практике — от 1,4 млн ₽ за простой).</p>
+              </div>
+            </article>
+
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-secondary tabular-nums">02 · Судебные споры</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">ст. 1515 ГК РФ</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface">Иск на 7 млн ₽ по аналитике MPStats</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Правообладатель рассчитывает двукратную стоимость контрафакта по обороту в сервисах аналитики или по числу отзывов на карточках.</p>
+              </div>
+              <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-secondary">Как решается</span>
+                <p class="font-body text-body-md text-on-surface">ВС РФ запретил считать компенсации «по отзывам»; проверка реального объёма продаж и досудебная позиция позволяют снизить выплаты (в кейсе — до 500 тыс. ₽ мировым).</p>
+              </div>
+            </article>
+
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-secondary tabular-nums">03 · Роспатент (кейс «Pristavkin»)</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">ст. 1483 ГК РФ</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface">Предварительный отказ по сходству</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Экспертиза противопоставляет уже зарегистрированный знак в том же классе МКТУ. На ответ отводится 6 месяцев, иначе уплаченные пошлины сгорают.</p>
+              </div>
+              <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-secondary">Как решается</span>
+                <p class="font-body text-body-md text-on-surface">Опираемся на практику СИП об отсутствии реальной путаницы у потребителей, получаем письмо-согласие или корректируем МКТУ и выводим бренд в регистрацию.</p>
+              </div>
+            </article>
+
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-secondary tabular-nums">04 · СИП и масштабирование</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">ст. 1486 ГК РФ</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface">Неиспользуемый знак мешает запуску или франшизе</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Нужное название уже занято в реестре, но прежний владелец фактически не выпускает под ним товары и услуги более 3 лет.</p>
+              </div>
+              <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-secondary">Как решается</span>
+                <p class="font-body text-body-md text-on-surface">Направляем досудебное предложение и подаём иск в Суд по интеллектуальным правам (СИП) о досрочном прекращении охраны — освобождаем бренд для регистрации.</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -754,58 +735,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             var firstInput = form.querySelector('input');
             if (firstInput) setTimeout(function () { firstInput.focus(); }, 250);
           }
-        });
-      });
-
-      var scenarios = [
-        {
-          risk: 'Конкуренты копируют карточки и логотип или блокируют ваш магазин жалобой правообладателя.',
-          action: 'Проверяем бренд до отгрузки партии, подаём заявку для кабинета селлера, снимаем неправомерные блокировки и закрываем карточки подражателей.',
-          result: 'Итог: защищённые карточки и приоритет на бренд'
-        },
-        {
-          risk: 'Экспертиза находит похожее обозначение — можно потерять уплаченные пошлины и 6–8 месяцев времени.',
-          action: 'Выявляем конфликты на бесплатной проверке до подачи, подбираем точные классы МКТУ или готовим аргументированный ответ в ФИПС.',
-          result: 'Итог: снижение риска отказа ещё до подачи заявки'
-        },
-        {
-          risk: 'Конкурент требует компенсацию за использование сходного бренда или угрожает судом.',
-          action: 'Проводим сопоставительный анализ знаков, оцениваем реальность угрозы, готовим ответ на претензию или выстраиваем встречную защиту.',
-          result: 'Итог: сильная правовая позиция вместо штрафов'
-        },
-        {
-          risk: 'Партнёры используют бренд без договора, а софт не проходит в реестр отечественного ПО.',
-          action: 'Депонируем код в Роспатенте, оформляем лицензионные договоры, коммерческую концессию и пакет документов для Минцифры.',
-          result: 'Итог: чистые права для масштабирования и льгот'
-        }
-      ];
-
-      var scenarioTabs = document.querySelectorAll('.scenario-tab');
-      var riskEl = document.getElementById('scenario-risk');
-      var actionEl = document.getElementById('scenario-action');
-      var resultEl = document.getElementById('scenario-result');
-
-      scenarioTabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          var idx = parseInt(tab.getAttribute('data-scenario'), 10);
-          var item = scenarios[idx];
-          if (!item) return;
-
-          scenarioTabs.forEach(function (t) {
-            t.classList.remove('bg-surface-container-high', 'border-secondary');
-            t.classList.add('bg-surface-container-low', 'border-outline-variant');
-            var label = t.querySelector('span:first-child');
-            if (label) { label.classList.remove('text-secondary'); label.classList.add('text-on-surface-variant'); }
-          });
-
-          tab.classList.remove('bg-surface-container-low', 'border-outline-variant');
-          tab.classList.add('bg-surface-container-high', 'border-secondary');
-          var activeLabel = tab.querySelector('span:first-child');
-          if (activeLabel) { activeLabel.classList.remove('text-on-surface-variant'); activeLabel.classList.add('text-secondary'); }
-
-          if (riskEl) riskEl.textContent = item.risk;
-          if (actionEl) actionEl.textContent = item.action;
-          if (resultEl) resultEl.textContent = item.result;
         });
       });
     })();
