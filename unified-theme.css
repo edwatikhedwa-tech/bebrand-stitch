@@ -16,7 +16,7 @@ body > .min-h-screen {
 /* Continuous transparent canvas across all sections and footer */
 main,
 main > section,
-footer {
+main footer {
   background-color: transparent !important;
 }
 
@@ -26,7 +26,7 @@ header.sticky {
   -webkit-backdrop-filter: blur(18px);
 }
 
-footer {
+footer#contacts {
   background-color: rgba(9, 12, 16, 0.62) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
