@@ -200,7 +200,6 @@
               <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
                 <div class="flex items-center justify-between gap-gutter-sm">
                   <span id="reader-category" class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Товарные знаки</span>
-                  <span id="reader-time" class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">5 мин чтения</span>
                 </div>
 
                 <h3 id="reader-title" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
@@ -420,7 +419,7 @@
         if (activeIc) { activeIc.classList.remove('text-on-surface-variant'); activeIc.classList.add('text-secondary'); }
 
         rCat.textContent = art.category;
-        rTime.textContent = art.time;
+        if (rTime) rTime.textContent = art.time;
         rTitle.textContent = art.title;
         rLead.textContent = art.lead;
         rPoints.innerHTML = art.points.map(function (p) {
