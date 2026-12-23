@@ -1044,6 +1044,7 @@
           card.addEventListener('click', function () {
             var cId = card.getAttribute('data-card-cat');
             var idx = parseInt(card.getAttribute('data-card-idx'), 10);
+            if (searchInput && searchInput.value) searchInput.value = '';
             selectService(cId, idx);
             document.getElementById('service-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           });
