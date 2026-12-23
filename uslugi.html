@@ -83,13 +83,6 @@
                 6 ключевых направлений и 38 профильных услуг патентного бюро BeBrand: выберите категорию слева, чтобы раскрыть все подуслуги, сроки и ориентиры по пошлинам Роспатента.
               </p>
             </div>
-
-            <div class="flex flex-col gap-gutter-sm shrink-0">
-              <a href="#duties-overview" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container border border-outline-variant hover:border-secondary text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-secondary text-body-lg" aria-hidden="true">calculate</span>
-                <span data-design-text-token="label-lg">Калькулятор пошлин</span>
-              </a>
-            </div>
           </div>
 
           <!-- Search & Category Quick Pills -->
@@ -202,8 +195,8 @@
                   <a href="index.html#hero-check" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-xl py-gutter-sm rounded hover:opacity-90 transition-opacity duration-state-change">
                     <span data-design-text-token="label-lg">Обсудить задачу с экспертом</span>
                   </a>
-                  <a href="#duties-overview" id="detail-calc-btn" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high border border-outline-variant hover:border-secondary text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change">
-                    <span data-design-text-token="label-lg">Рассчитать пошлину</span>
+                  <a href="#duties-overview" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high border border-outline-variant hover:border-secondary text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Пошлины Роспатента</span>
                   </a>
                 </div>
               </article>
@@ -234,44 +227,9 @@
                       Госпошлины уплачиваются напрямую в бюджет в два этапа: за регистрацию заявки и экспертизу, а затем за выдачу свидетельства или патента. Размер зависит от числа классов МКТУ или пунктов формулы.
                     </p>
                   </div>
-                  <button type="button" id="open-calc-btn" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:opacity-90 shrink-0 transition-opacity duration-state-change cursor-pointer">
-                    <span data-design-text-token="label-lg">Открыть калькулятор</span>
-                  </button>
-                </div>
-
-                <!-- Interactive Fee Calculator Panel -->
-                <div id="fee-calc-panel" hidden class="border-t border-outline-variant pt-gutter-lg flex flex-col gap-gutter-md">
-                  <div class="grid grid-cols-3 gap-gutter-md">
-                    <label class="flex flex-col gap-gutter-xs">
-                      <span class="font-label text-label-sm text-on-surface-variant">Объект защиты</span>
-                      <select id="calc-type" class="w-full px-3 py-2 text-sm">
-                        <option value="tm">Товарный знак (2026)</option>
-                        <option value="patent">Патент на изобретение</option>
-                        <option value="evm">Программа для ЭВМ</option>
-                      </select>
-                    </label>
-                    <label id="calc-classes-wrap" class="flex flex-col gap-gutter-xs">
-                      <span class="font-label text-label-sm text-on-surface-variant">Классов МКТУ (1–45)</span>
-                      <input id="calc-classes" type="number" min="1" max="45" value="1" class="w-full px-3 py-2 text-sm tabular-nums">
-                    </label>
-                    <label id="calc-benefit-wrap" class="flex flex-col gap-gutter-xs">
-                      <span class="font-label text-label-sm text-on-surface-variant">Льгота / Позиций &gt; 10</span>
-                      <select id="calc-extra" class="w-full px-3 py-2 text-sm">
-                        <option value="0">До 10 позиций в классе</option>
-                        <option value="5">15 позиций (+2 500 ₽)</option>
-                        <option value="10">20 позиций (+5 000 ₽)</option>
-                      </select>
-                    </label>
-                  </div>
-                  <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
-                    <div class="flex flex-col">
-                      <span class="font-label text-label-sm text-on-surface-variant">Предварительная сумма пошлин</span>
-                      <span id="calc-total" class="font-mono text-mono-lg text-secondary tabular-nums">35 000 ₽</span>
-                    </div>
-                    <a href="index.html#hero-check" class="inline-flex items-center justify-center bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:opacity-90">
-                      Проверить и зафиксировать
-                    </a>
-                  </div>
+                  <a href="index.html#hero-check" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:opacity-90 shrink-0 transition-opacity duration-state-change">
+                    <span data-design-text-token="label-lg">Уточнить пошлину</span>
+                  </a>
                 </div>
 
                 <div class="grid grid-cols-3 gap-gutter-md pt-gutter-xs">
@@ -864,9 +822,6 @@
       var dPoints = document.getElementById('detail-points');
 
       var detailCard = document.getElementById('service-detail');
-      var calcPanel = document.getElementById('fee-calc-panel');
-      var openCalcBtn = document.getElementById('open-calc-btn');
-      var detailCalcBtn = document.getElementById('detail-calc-btn');
 
       function pluralServices(n) {
         var mod10 = n % 10;
@@ -1063,61 +1018,6 @@
         searchInput.addEventListener('input', renderGrid);
         searchInput.addEventListener('search', renderGrid);
       }
-
-      // Fee calculator logic
-      var calcType = document.getElementById('calc-type');
-      var calcClasses = document.getElementById('calc-classes');
-      var calcExtra = document.getElementById('calc-extra');
-      var calcTotal = document.getElementById('calc-total');
-      var calcClassesWrap = document.getElementById('calc-classes-wrap');
-      var calcBenefitWrap = document.getElementById('calc-benefit-wrap');
-
-      function updateCalc() {
-        if (!calcType || !calcTotal) return;
-        var t = calcType.value;
-        var total = 35000;
-        if (t === 'tm') {
-          if (calcClassesWrap) calcClassesWrap.hidden = false;
-          if (calcBenefitWrap) calcBenefitWrap.hidden = false;
-          var cls = Math.max(1, Math.min(45, parseInt(calcClasses.value || '1', 10)));
-          var ext = parseInt(calcExtra.value || '0', 10);
-          total = 35000 + (cls - 1) * 10000 + ext * 500;
-        } else if (t === 'patent') {
-          if (calcClassesWrap) calcClassesWrap.hidden = true;
-          if (calcBenefitWrap) calcBenefitWrap.hidden = true;
-          total = 28000;
-        } else {
-          if (calcClassesWrap) calcClassesWrap.hidden = true;
-          if (calcBenefitWrap) calcBenefitWrap.hidden = true;
-          total = 5000;
-        }
-        calcTotal.textContent = total.toLocaleString('ru-RU') + ' ₽';
-      }
-
-      function showCalc() {
-        if (calcPanel) {
-          calcPanel.hidden = false;
-          updateCalc();
-          calcPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      }
-
-      if (openCalcBtn) {
-        openCalcBtn.addEventListener('click', function () {
-          if (calcPanel) {
-            calcPanel.hidden = !calcPanel.hidden;
-            openCalcBtn.querySelector('span').textContent = calcPanel.hidden ? 'Открыть калькулятор' : 'Скрыть калькулятор';
-            if (!calcPanel.hidden) updateCalc();
-          }
-        });
-      }
-      if (detailCalcBtn) detailCalcBtn.addEventListener('click', showCalc);
-      document.querySelectorAll('a[href="#duties-overview"]').forEach(function (a) {
-        a.addEventListener('click', showCalc);
-      });
-      if (calcType) calcType.addEventListener('change', updateCalc);
-      if (calcClasses) calcClasses.addEventListener('input', updateCalc);
-      if (calcExtra) calcExtra.addEventListener('change', updateCalc);
 
       var allExpanded = false;
       if (toggleAllBtn) {
