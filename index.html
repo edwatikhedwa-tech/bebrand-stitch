@@ -222,6 +222,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <div class="flex flex-col gap-gutter-xs">
                     <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Заявка принята</span>
                     <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Проверим ваше название по базам Роспатента и свяжемся с вами в течение рабочего дня.</p>
+                    <button type="button" id="hero-check-reset" class="self-start text-xs font-semibold text-secondary hover:underline pt-1 cursor-pointer">Отправить ещё одну заявку</button>
                   </div>
                 </div>
               </div>
@@ -494,7 +495,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
           <div class="flex items-baseline justify-between gap-gutter-lg">
             <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Частые вопросы</h2>
-            <a href="#contacts" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Все статьи справочника →</a>
+            <a href="spravochnik.html" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Все статьи справочника →</a>
           </div>
 
           <!-- COMPONENT: accordion-group -->
@@ -740,6 +741,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var form = document.getElementById('hero-check-form');
       var successBox = document.getElementById('hero-check-success');
+      var resetHeroBtn = document.getElementById('hero-check-reset');
       if (form && successBox) {
         form.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -747,6 +749,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           successBox.hidden = false;
         });
       }
+      if (resetHeroBtn && form && successBox) {
+        resetHeroBtn.addEventListener('click', function () {
+          form.reset();
+          successBox.hidden = true;
+          form.hidden = false;
+        });
+      }
+      document.querySelectorAll('a[href="#hero-check"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (form && successBox) {
+            successBox.hidden = true;
+            form.hidden = false;
+            var firstInput = form.querySelector('input');
+            if (firstInput) setTimeout(function () { firstInput.focus(); }, 250);
+          }
+        });
+      });
 
       var scenarios = [
         {

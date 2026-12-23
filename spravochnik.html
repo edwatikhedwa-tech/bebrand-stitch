@@ -188,10 +188,15 @@
                   </button>
                 </div>
               </div>
+
+              <div id="articles-empty" hidden class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+                <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">По вашему запросу статьи не найдены.</p>
+                <button type="button" id="articles-reset" class="inline-flex items-center justify-center bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-sm rounded cursor-pointer">Сбросить фильтры</button>
+              </div>
             </div>
 
             <!-- Right Column: Sticky Quick-Reader Panel -->
-            <aside class="col-span-5 sticky top-24">
+            <aside id="article-reader" class="col-span-5 sticky top-24">
               <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
                 <div class="flex items-center justify-between gap-gutter-sm">
                   <span id="reader-category" class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Товарные знаки</span>
@@ -391,40 +396,58 @@
       var rLead = document.getElementById('reader-lead');
       var rPoints = document.getElementById('reader-points');
 
+      var currentArticleIdx = 0;
+      var emptyCard = document.getElementById('articles-empty');
+      var resetArticlesBtn = document.getElementById('articles-reset');
+      var readerEl = document.getElementById('article-reader');
+
+      function selectArticle(btn, shouldScroll) {
+        var idx = parseInt(btn.getAttribute('data-article'), 10);
+        var art = articles[idx];
+        if (!art) return;
+        currentArticleIdx = idx;
+
+        items.forEach(function (el) {
+          el.classList.remove('bg-surface-container-high', 'border-secondary');
+          el.classList.add('bg-surface-container-low', 'border-outline-variant');
+          var ic = el.querySelector('.material-symbols-outlined');
+          if (ic) { ic.classList.remove('text-secondary'); ic.classList.add('text-on-surface-variant'); }
+        });
+
+        btn.classList.remove('bg-surface-container-low', 'border-outline-variant');
+        btn.classList.add('bg-surface-container-high', 'border-secondary');
+        var activeIc = btn.querySelector('.material-symbols-outlined');
+        if (activeIc) { activeIc.classList.remove('text-on-surface-variant'); activeIc.classList.add('text-secondary'); }
+
+        rCat.textContent = art.category;
+        rTime.textContent = art.time;
+        rTitle.textContent = art.title;
+        rLead.textContent = art.lead;
+        rPoints.innerHTML = art.points.map(function (p) {
+          return '<li class="flex items-start gap-gutter-sm">' +
+            '<span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>' +
+            '<span data-design-text-token="body-md">' + p + '</span>' +
+            '</li>';
+        }).join('');
+
+        if (shouldScroll && window.innerWidth < 1024 && readerEl) {
+          readerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
       items.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var idx = parseInt(btn.getAttribute('data-article'), 10);
-          var art = articles[idx];
-          if (!art) return;
-
-          items.forEach(function (el) {
-            el.classList.remove('bg-surface-container-high', 'border-secondary');
-            el.classList.add('bg-surface-container-low', 'border-outline-variant');
-            var ic = el.querySelector('.material-symbols-outlined');
-            if (ic) { ic.classList.remove('text-secondary'); ic.classList.add('text-on-surface-variant'); }
-          });
-
-          btn.classList.remove('bg-surface-container-low', 'border-outline-variant');
-          btn.classList.add('bg-surface-container-high', 'border-secondary');
-          var activeIc = btn.querySelector('.material-symbols-outlined');
-          if (activeIc) { activeIc.classList.remove('text-on-surface-variant'); activeIc.classList.add('text-secondary'); }
-
-          rCat.textContent = art.category;
-          rTime.textContent = art.time;
-          rTitle.textContent = art.title;
-          rLead.textContent = art.lead;
-          rPoints.innerHTML = art.points.map(function (p) {
-            return '<li class="flex items-start gap-gutter-sm">' +
-              '<span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>' +
-              '<span data-design-text-token="body-md">' + p + '</span>' +
-              '</li>';
-          }).join('');
+          selectArticle(btn, true);
         });
       });
 
       var currentFilter = 'all';
       function applyFilters() {
         var q = (searchInput.value || '').trim().toLowerCase();
+        var totalVisible = 0;
+        var firstVisibleBtn = null;
+        var currentIsVisible = false;
+
         groups.forEach(function (g) {
           var gName = g.getAttribute('data-group');
           var groupVisible = (currentFilter === 'all' || currentFilter === gName);
@@ -437,9 +460,29 @@
             var text = item.textContent.toLowerCase();
             var match = !q || text.indexOf(q) !== -1;
             item.hidden = !match;
-            if (match) anyVisible = true;
+            if (match) {
+              anyVisible = true;
+              totalVisible++;
+              if (!firstVisibleBtn) firstVisibleBtn = item;
+              if (parseInt(item.getAttribute('data-article'), 10) === currentArticleIdx) {
+                currentIsVisible = true;
+              }
+            }
           });
           g.hidden = !anyVisible;
+        });
+
+        if (emptyCard) emptyCard.hidden = totalVisible > 0;
+        if (firstVisibleBtn && !currentIsVisible) {
+          selectArticle(firstVisibleBtn, false);
+        }
+      }
+
+      if (resetArticlesBtn) {
+        resetArticlesBtn.addEventListener('click', function () {
+          if (searchInput) searchInput.value = '';
+          if (catBtns[0]) catBtns[0].click();
+          else applyFilters();
         });
       }
 
