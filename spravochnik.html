@@ -430,8 +430,11 @@
             '</li>';
         }).join('');
 
-        if (shouldScroll && window.innerWidth < 1024 && readerEl) {
-          readerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (shouldScroll && readerEl) {
+          var rect = readerEl.getBoundingClientRect();
+          if (window.innerWidth < 1024 || rect.top < 72 || rect.top > window.innerHeight - 120) {
+            readerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
         }
       }
 
