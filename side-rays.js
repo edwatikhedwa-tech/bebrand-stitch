@@ -297,9 +297,58 @@ void main() {
     raf = requestAnimationFrame(frame);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mount);
-  } else {
+  function setupMobileNav() {
+    const header = document.querySelector('header.sticky');
+    if (!header || header.querySelector('.mobile-nav-toggle')) return;
+    const bar = header.firstElementChild;
+    const nav = header.querySelector('nav');
+    const phone = header.querySelector('a[href^="tel:"]');
+    const actions = bar?.lastElementChild;
+    if (!bar || !nav || !actions) return;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mobile-nav-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Открыть меню');
+    btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    actions.appendChild(btn);
+
+    const drawer = document.createElement('div');
+    drawer.hidden = true;
+    drawer.style.cssText = 'border-top:1px solid rgba(255,255,255,0.12);background:rgba(12,13,18,0.96);padding:1rem;display:flex;flex-direction:column;gap:0.75rem;';
+    nav.querySelectorAll('a').forEach((a) => {
+      const link = document.createElement('a');
+      link.href = a.getAttribute('href') || '#';
+      link.textContent = a.textContent;
+      link.style.cssText = 'color:#ECEAEF;font-size:0.95rem;font-weight:500;padding:0.4rem 0;text-decoration:none;';
+      link.addEventListener('click', () => { drawer.hidden = true; btn.setAttribute('aria-expanded', 'false'); });
+      drawer.appendChild(link);
+    });
+    if (phone) {
+      const pLink = document.createElement('a');
+      pLink.href = phone.getAttribute('href') || '#';
+      pLink.textContent = phone.textContent;
+      pLink.style.cssText = 'color:#F9BC56;font-size:0.95rem;font-weight:600;padding-top:0.5rem;border-top:1px solid rgba(255,255,255,0.1);text-decoration:none;';
+      drawer.appendChild(pLink);
+    }
+    header.appendChild(drawer);
+
+    btn.addEventListener('click', () => {
+      const next = drawer.hidden;
+      drawer.hidden = !next;
+      btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+    });
+  }
+
+  function initAll() {
     mount();
+    setupMobileNav();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
   }
 })();
