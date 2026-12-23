@@ -20,6 +20,11 @@ main footer {
   background-color: transparent !important;
 }
 
+main > section {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
 header.sticky {
   background-color: rgba(12, 13, 18, 0.78) !important;
   backdrop-filter: blur(18px);
