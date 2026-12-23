@@ -1,0 +1,805 @@
+<!DOCTYPE html><html lang="ru" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeBrand — Регистрация товарных знаков и защита разработок</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB4AC',
+        'on-primary': '#690007',
+        'primary-container': '#B82525',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#F9BC56',
+        'on-secondary': '#281800',
+        'secondary-container': '#432C00',
+        'on-secondary-container': '#FFDDAE',
+        'background': '#111116',
+        'on-background': '#ECEAEF',
+        'surface': '#131318',
+        'on-surface': '#ECEAEF',
+        'surface-container-lowest': '#0C0C10',
+        'surface-container-low': '#191920',
+        'surface-container': '#1F1F27',
+        'surface-container-high': '#292932',
+        'surface-container-highest': '#34343E',
+        'on-surface-variant': '#C8C2C6',
+        'outline': '#9E9599',
+        'outline-variant': '#3D3942',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'success': '#7CE09B',
+        'on-success': '#00391B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .hero-glow {
+      background:
+        radial-gradient(ellipse 65% 55% at 78% 28%, rgba(184, 37, 37, 0.28) 0%, rgba(184, 37, 37, 0.08) 45%, transparent 75%),
+        radial-gradient(ellipse 45% 40% at 18% 72%, rgba(249, 188, 86, 0.08) 0%, transparent 70%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Header (Clean, dedicated bar — never overlaps hero) -->
+    <header class="sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+          <svg viewBox="0 0 75 88" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-9 h-10 text-primary-container shrink-0" aria-hidden="true">
+            <path d="M18 67L10 61V10H65V61L37.5 81L25 72V22H42C48.5 22 53 26.5 53 33.5C53 40.5 48.5 45 42 45H25" stroke="currentColor" stroke-width="6.5" stroke-linejoin="miter" stroke-linecap="butt"></path>
+            <path d="M39 45L53 66" stroke="currentColor" stroke-width="6.5" stroke-linecap="butt"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface leading-none" data-design-text-token="title-md">BEBRAND</span>
+            <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Патентное бюро</span>
+          </div>
+        </a>
+
+        <nav aria-label="Основная навигация" class="flex items-center gap-gutter-lg">
+          <a href="../bebrand-uslugi/BeBrandUslugi.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Услуги и пошлины</a>
+          <a href="../bebrand-company/BeBrandCompany.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">О компании</a>
+          <a href="../bebrand-spravochnik/BeBrandSpravochnik.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Справочник</a>
+          <a href="../bebrand-contacts/BeBrandContacts.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Контакты</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="tel:+79099815502" class="font-mono text-mono-md text-on-surface-variant hover:text-on-surface tabular-nums transition-colors duration-state-change" data-design-text-token="mono-md">+7 (909) 981-55-02</a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#hero-check" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-opacity duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">Заказать звонок</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Hero Section with signature crimson atmospheric glow -->
+      <section class="relative border-b border-outline-variant">
+        <div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="relative max-w-6xl mx-auto px-page-margin py-section">
+          <div class="grid grid-cols-12 gap-gutter-xl items-center">
+            <!-- Left: Value proposition & trust -->
+            <div class="col-span-7 flex flex-col gap-gutter-lg">
+              <div class="inline-flex items-center gap-gutter-sm self-start bg-surface-container border border-outline-variant rounded-full px-gutter-md py-gutter-xs">
+                <span class="material-symbols-outlined text-secondary text-body-md" aria-hidden="true">verified_user</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Работаем с Роспатентом по всей России</span>
+              </div>
+
+              <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+                Регистрация товарных знаков и защита разработок
+              </h1>
+
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                До подачи заявки покажем, какие товарные знаки могут помешать регистрации вашего названия. Если найдём сходство — объясним, насколько оно опасно и как снизить риск отказа.
+              </p>
+
+              <div class="grid grid-cols-3 gap-gutter-md pt-gutter-sm">
+                <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">0 ₽</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Первичная проверка по базам</span>
+                </div>
+                <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">1 день</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Срок подготовки отчёта</span>
+                </div>
+                <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">7 направлений</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Защиты бизнеса и IP</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Free Name Check Lead Card -->
+            <div id="hero-check" class="col-span-5">
+              <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Бесплатная проверка</h2>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Пришлите обозначение и сферу деятельности — проверим риски отказа до уплаты пошлин.</p>
+                </div>
+
+                <form id="hero-check-form" class="flex flex-col gap-gutter-md">
+                  <!-- COMPONENT: input-field-text -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Название или бренд</span>
+                    <input type="text" required placeholder="Например: Северная Верфь" class="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change">
+                  </label>
+
+                  <!-- COMPONENT: input-field-text -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Товары или услуги</span>
+                    <input type="text" placeholder="Например: одежда, маркетплейсы, ПО" class="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change">
+                  </label>
+
+                  <!-- COMPONENT: input-field-icon -->
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Телефон или Telegram для ответа</span>
+                    <div class="relative flex items-center">
+                      <span class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant text-body-lg pointer-events-none" aria-hidden="true">call</span>
+                      <input type="tel" required placeholder="+7 (900) 000-00-00" inputmode="tel" class="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline border border-outline-variant rounded pl-11 pr-gutter-md py-gutter-sm font-mono text-mono-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change">
+                    </div>
+                  </label>
+
+                  <!-- COMPONENT: button-with-icon -->
+                  <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-md rounded hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-opacity duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">search_check</span>
+                    <span data-design-text-token="label-lg">Проверить название бесплатно</span>
+                  </button>
+                </form>
+
+                <div id="hero-check-success" hidden class="bg-surface-container-high border border-secondary rounded-md p-gutter-md flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-success text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Заявка принята</span>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Проверим ваше название по базам Роспатента и свяжемся с вами в течение рабочего дня.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Selector Section -->
+      <section id="services" class="border-b border-outline-variant bg-surface">
+        <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Что вы хотите защитить?</h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">Выберите направление, чтобы посмотреть перечень работ и способы защиты.</p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left 7 interactive options -->
+            <div id="service-list" class="col-span-5 flex flex-col gap-gutter-sm">
+              <!-- Populated and wired via JS, with initial active item -->
+              <button type="button" data-service="0" class="service-tab bg-surface-container-high border border-secondary rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">01</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Товарные знаки</span>
+                </div>
+                <span class="material-symbols-outlined text-secondary" aria-hidden="true">chevron_right</span>
+              </button>
+
+              <button type="button" data-service="1" class="service-tab bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">02</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Маркетплейсы</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </button>
+
+              <button type="button" data-service="2" class="service-tab bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">03</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Изобретения и модели</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </button>
+
+              <button type="button" data-service="3" class="service-tab bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">04</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Промышленные образцы</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </button>
+
+              <button type="button" data-service="4" class="service-tab bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">05</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Программы ЭВМ и реестр ПО</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </button>
+
+              <button type="button" data-service="5" class="service-tab bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">06</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Договоры и франшиза</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </button>
+
+              <button type="button" data-service="6" class="service-tab bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">07</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Споры и защита прав</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+
+            <!-- Right active service detail card (high contrast!) -->
+            <div class="col-span-7">
+              <!-- COMPONENT: card-action -->
+              <article id="service-detail-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+                <header class="flex flex-col gap-gutter-sm">
+                  <span id="service-detail-eyebrow" class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Направление 01</span>
+                  <h3 id="service-detail-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Регистрация и защита товарных знаков</h3>
+                  <p id="service-detail-desc" class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                    Проверим похожие знаки и заявки. Подберём классы товаров и услуг для регистрации и ответим на запросы Роспатента.
+                  </p>
+                </header>
+
+                <div class="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Что входит в работу</span>
+                  <ul id="service-detail-list" class="grid grid-cols-1 gap-gutter-sm text-body-md text-on-surface">
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md">Проверка названия и логотипа по базам Роспатента</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md">Подбор классов МКТУ и подача заявки в ФИПС</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md">Продление и международная регистрация</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md">Передача прав, лицензии и ответы на уведомления</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <footer class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                  <a href="#hero-check" class="inline-flex items-center justify-center bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-md rounded hover:opacity-90 transition-opacity duration-state-change">
+                    <span data-design-text-token="label-lg">Проверить название</span>
+                  </a>
+                  <a href="../bebrand-uslugi/BeBrandUslugi.html#duties-overview" class="inline-flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg px-gutter-lg py-gutter-md rounded hover:bg-surface-container-highest transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Пошлины за товарный знак</span>
+                  </a>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Risk Scenarios & Pre-Filing Diagnostic Section (Non-duplicating replacement for Calculator) -->
+      <section id="scenarios" class="border-b border-outline-variant bg-background">
+        <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Когда защита нужна срочно</span>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">С какими задачами приходят до и после подачи</h2>
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">Выберите вашу ситуацию — покажем главный риск и то, как мы закрываем его до оплаты госпошлин или в споре.</p>
+            </div>
+            <a href="../bebrand-uslugi/BeBrandUslugi.html#duties-overview" class="shrink-0 font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Калькулятор пошлин →</a>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xl items-stretch">
+            <!-- Left: Interactive Scenario Selector & Detail -->
+            <div class="col-span-7 flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-2 gap-gutter-sm" role="tablist" aria-label="Сценарии защиты бизнеса">
+                <button type="button" data-scenario="0" class="scenario-tab text-left px-gutter-md py-gutter-md rounded-md border border-secondary bg-surface-container-high flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change">
+                  <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">01 · Маркетплейсы</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Выход на WB и Ozon</span>
+                </button>
+                <button type="button" data-scenario="1" class="scenario-tab text-left px-gutter-md py-gutter-md rounded-md border border-outline-variant bg-surface-container-low hover:bg-surface-container flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">02 · Роспатент</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Риск отказа по сходству</span>
+                </button>
+                <button type="button" data-scenario="2" class="scenario-tab text-left px-gutter-md py-gutter-md rounded-md border border-outline-variant bg-surface-container-low hover:bg-surface-container flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">03 · Споры</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Претензия от конкурента</span>
+                </button>
+                <button type="button" data-scenario="3" class="scenario-tab text-left px-gutter-md py-gutter-md rounded-md border border-outline-variant bg-surface-container-low hover:bg-surface-container flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change">
+                  <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">04 · Масштаб и IT</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Франшиза или реестр ПО</span>
+                </button>
+              </div>
+
+              <article class="flex-1 bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-primary" data-design-text-token="label-sm">Главный риск</span>
+                    <p id="scenario-risk" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Конкуренты копируют карточки и логотип или блокируют ваш магазин жалобой правообладателя.</p>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Как закрываем задачу</span>
+                    <p id="scenario-action" class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">Проверяем бренд до отгрузки партии, подаём заявку для кабинета селлера, снимаем неправомерные блокировки и закрываем карточки подражателей.</p>
+                  </div>
+                </div>
+
+                <div class="border-t border-outline-variant pt-gutter-md flex items-center justify-between gap-gutter-md">
+                  <span id="scenario-result" class="font-label text-label-lg text-success" data-design-text-token="label-lg">Итог: защищённые карточки и приоритет на бренд</span>
+                  <a href="#hero-check" class="shrink-0 font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Разобрать ситуацию →</a>
+                </div>
+              </article>
+            </div>
+
+            <!-- Right: What You Get in the Free 1-Day Check -->
+            <div class="col-span-5 bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Бесплатно за 1 день</span>
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Что вы получите в первичном отчёте</h3>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-md divide-y divide-outline-variant">
+                  <li class="flex items-start gap-gutter-sm pt-gutter-xs">
+                    <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Список похожих знаков</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Покажем зарегистрированные бренды и свежие заявки ФИПС, которые могут помешать.</span>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm pt-gutter-md">
+                    <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Классы МКТУ под ваш бизнес</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Отберём только нужные классы товаров и услуг, чтобы не переплачивать за лишние.</span>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm pt-gutter-md">
+                    <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">План доработки при риске</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Если найдём конфликт — подскажем, как изменить написание или усилить графику.</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <a href="#hero-check" class="w-full inline-flex items-center justify-center bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-md rounded hover:opacity-90 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">Получить отчёт бесплатно</span>
+                </a>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Без спама и навязанных договоров — решение о подаче принимаете после отчёта.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How We Work Section -->
+      <section id="process" class="border-b border-outline-variant bg-surface">
+        <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Как мы работаем</h2>
+
+          <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">01</span>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Изучаем задачу</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Вы рассказываете, что хотите зарегистрировать или защитить. Мы изучаем исходные материалы и уточняем детали.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">02</span>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Согласуем сроки и стоимость</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Объясняем возможные варианты, необходимые документы, сроки и стоимость. Согласуем условия до начала работы.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">03</span>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Готовим документы</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Проверяем сведения, составляем заявки, договоры и другие документы в зависимости от вашей задачи.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">04</span>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ведение дела</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Если договор включает сопровождение, следим за рассмотрением заявки и отвечаем на запросы ведомства.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section (High contrast, completely readable!) -->
+      <section id="faq" class="border-b border-outline-variant bg-background">
+        <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="flex items-baseline justify-between gap-gutter-lg">
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Частые вопросы</h2>
+            <a href="#contacts" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Все статьи справочника →</a>
+          </div>
+
+          <!-- COMPONENT: accordion-group -->
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col divide-y divide-outline-variant bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+            <details class="group" open>
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Что покажет бесплатная проверка названия?</span>
+                <span class="material-symbols-outlined text-secondary transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs text-body-md text-on-surface-variant">
+                <p data-design-text-token="body-md">Проверим тождественные и сходные до степени смешения знаки в базах Роспатента, оценим риск отказа и подскажем, как доработать обозначение до подачи заявки.</p>
+              </div>
+            </details>
+
+            <details class="group">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Можно ли гарантировать регистрацию товарного знака?</span>
+                <span class="material-symbols-outlined text-secondary transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs text-body-md text-on-surface-variant">
+                <p data-design-text-token="body-md">Окончательное решение всегда принимает эксперт Роспатента. Наша задача — выявить конфликты заранее, подобрать корректные классы МКТУ и грамотно ответить на запросы экспертизы.</p>
+              </div>
+            </details>
+
+            <details class="group">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Сколько стоит и сколько времени занимает регистрация?</span>
+                <span class="material-symbols-outlined text-secondary transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs text-body-md text-on-surface-variant">
+                <p data-design-text-token="body-md">Базовая госпошлина за один класс МКТУ составляет 35 000 ₽ (оплачивается в два этапа). Средний срок рассмотрения заявки в Роспатенте — 6–10 месяцев.</p>
+              </div>
+            </details>
+
+            <details class="group">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Нужно ли отдельно регистрировать название и логотип?</span>
+                <span class="material-symbols-outlined text-secondary transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs text-body-md text-on-surface-variant">
+                <p data-design-text-token="body-md">Если вы планируете менять дизайн или использовать название без графики, выгоднее зарегистрировать словесный знак отдельно или подать комбинированное обозначение.</p>
+              </div>
+            </details>
+
+            <details class="group">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Можно ли зарегистрировать товарный знак на ИП или физическое лицо?</span>
+                <span class="material-symbols-outlined text-secondary transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs text-body-md text-on-surface-variant">
+                <p data-design-text-token="body-md">Да, с 2023 года регистрировать товарные знаки могут не только юридические лица и ИП, но и самозанятые и физические лица.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Contact CTA -->
+      <section class="bg-surface">
+        <div class="max-w-6xl mx-auto px-page-margin py-section">
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex items-center justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Связаться с бюро</h2>
+              <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">Для проверки названия пришлите его точное написание и перечислите товары или услуги.</p>
+            </div>
+            <a href="#hero-check" class="shrink-0 inline-flex items-center justify-center bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-xl py-gutter-md rounded hover:opacity-90 transition-opacity duration-state-change">
+              <span data-design-text-token="label-lg">Оставить заявку</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Fixed UTF-8 Cyrillic!) -->
+    <footer id="contacts" class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Санкт-Петербург</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Исполнитель: ИП Тихомиров Э.Ю.</span>
+            <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">ИНН: 532202787073</span>
+            <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">ОГРНИП: 322784700083659</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Услуги</span>
+            <a href="#services" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Товарные знаки</a>
+            <a href="#services" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Патентование</a>
+            <a href="#services" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Программы для ЭВМ и реестр ПО</a>
+            <a href="#services" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Договоры и франшиза</a>
+            <a href="#services" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Защита прав и споры</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Информация</span>
+            <a href="../bebrand-uslugi/BeBrandUslugi.html#duties-overview" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Цены и пошлины</a>
+            <a href="#process" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">О компании</a>
+            <a href="#faq" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Справочник</a>
+            <a href="../bebrand-contacts/BeBrandContacts.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Контакты</a>
+            <a href="#contacts" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Политика обработки данных</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Контакты</span>
+            <a href="tel:+79099815502" class="font-mono text-mono-md text-on-surface hover:text-secondary tabular-nums" data-design-text-token="mono-md">+7 (909) 981-55-02</a>
+            <a href="tel:+79030978652" class="font-mono text-mono-md text-on-surface hover:text-secondary tabular-nums" data-design-text-token="mono-md">+7 (903) 097-86-52</a>
+            <a href="mailto:s.tihomirova@be-brand.ru" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">s.tihomirova@be-brand.ru</a>
+            <a href="https://t.me/JustBeachBum" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Telegram · @JustBeachBum</a>
+            <a href="https://vk.ru/be_brand_spb" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">ВКонтакте</a>
+          </div>
+        </div>
+
+        <div class="border-t border-outline-variant pt-gutter-lg">
+          <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+            © 2026 BeBrand. Информация на сайте носит справочный характер и не является публичной офертой. Госпошлины оплачиваются отдельно от услуг бюро; актуальную сумму проверяйте перед оплатой.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var services = [
+        {
+          eyebrow: 'Направление 01',
+          title: 'Регистрация и защита товарных знаков',
+          desc: 'Проверим похожие знаки и заявки. Подберём классы товаров и услуг для регистрации и ответим на запросы Роспатента.',
+          items: [
+            'Проверка названия и логотипа по базам Роспатента',
+            'Подбор классов МКТУ и подача заявки в ФИПС',
+            'Продление и международная регистрация',
+            'Передача прав, лицензии и ответы на уведомления'
+          ]
+        },
+        {
+          eyebrow: 'Направление 02',
+          title: 'Защита бренда на маркетплейсах',
+          desc: 'Поможем подтвердить права на бренд на Wildberries, Ozon и Яндекс Маркете, заблокировать карточки контрафакта и снять неправомерные жалобы.',
+          items: [
+            'Регистрация товарного знака для личного кабинета селлера',
+            'Претензии и жалобы на копирование карточек и логотипов',
+            'Защита от патентного троллинга и блокировок',
+            'Анализ рисков перед выходом нового товара'
+          ]
+        },
+        {
+          eyebrow: 'Направление 03',
+          title: 'Изобретения и полезные модели',
+          desc: 'Проведём патентный поиск, составим формулу изобретения и сопроводим экспертизу до получения патента.',
+          items: [
+            'Патентно-информационный поиск по мировым базам',
+            'Подготовка описания, формулы и реферата заявки',
+            'Ответы на запросы экспертизы по существу',
+            'Поддержание патента в силе'
+          ]
+        },
+        {
+          eyebrow: 'Направление 04',
+          title: 'Промышленные образцы',
+          desc: 'Защитим внешний вид изделия, упаковки, интерфейса или этикетки от копирования конкурентами.',
+          items: [
+            'Оценка новизны и оригинальности дизайна',
+            'Подготовка комплекта изображений и описания',
+            'Ускоренное рассмотрение заявки при необходимости',
+            'Защита внешнего вида продукта в спорах'
+          ]
+        },
+        {
+          eyebrow: 'Направление 05',
+          title: 'Программы для ЭВМ и реестр ПО',
+          desc: 'Депонируем исходный код в Роспатенте и подготовим пакет документов для включения софта в реестр Минцифры.',
+          items: [
+            'Регистрация программы для ЭВМ и базы данных в Роспатенте',
+            'Подготовка заявки в реестр отечественного ПО Минцифры',
+            'Оформление прав от разработчиков и подрядчиков',
+            'Подтверждение исключительных прав для грантов и налогов'
+          ]
+        },
+        {
+          eyebrow: 'Направление 06',
+          title: 'Договоры и франшиза',
+          desc: 'Подготовим и зарегистрируем в Роспатенте договоры отчуждения, лицензионные соглашения и коммерческую концессию.',
+          items: [
+            'Договор отчуждения исключительного права',
+            'Лицензионный договор на товарный знак или ПО',
+            'Договор коммерческой концессии (франчайзинг)',
+            'Государственная регистрация перехода прав в ФИПС'
+          ]
+        },
+        {
+          eyebrow: 'Направление 07',
+          title: 'Споры и защита прав',
+          desc: 'Представим интересы в Палате по патентным спорам, ФАС и судах по интеллектуальным правам.',
+          items: [
+            'Досудебные претензии и переговоры с нарушителями',
+            'Возражения против отказа в регистрации знака',
+            'Аннулирование конкурирующих знаков при неиспользовании',
+            'Защита от взыскания компенсаций'
+          ]
+        }
+      ];
+
+      var tabs = document.querySelectorAll('.service-tab');
+      var eyebrowEl = document.getElementById('service-detail-eyebrow');
+      var titleEl = document.getElementById('service-detail-title');
+      var descEl = document.getElementById('service-detail-desc');
+      var listEl = document.getElementById('service-detail-list');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var idx = parseInt(tab.getAttribute('data-service'), 10);
+          var data = services[idx];
+          if (!data) return;
+
+          tabs.forEach(function (t) {
+            t.classList.remove('bg-surface-container-high', 'border-secondary');
+            t.classList.add('bg-surface-container-low', 'border-outline-variant');
+            var num = t.querySelector('span:first-child');
+            var icon = t.querySelector('.material-symbols-outlined');
+            if (num) { num.classList.remove('text-secondary'); num.classList.add('text-on-surface-variant'); }
+            if (icon) { icon.classList.remove('text-secondary'); icon.classList.add('text-on-surface-variant'); }
+          });
+
+          tab.classList.remove('bg-surface-container-low', 'border-outline-variant');
+          tab.classList.add('bg-surface-container-high', 'border-secondary');
+          var activeNum = tab.querySelector('span:first-child');
+          var activeIcon = tab.querySelector('.material-symbols-outlined');
+          if (activeNum) { activeNum.classList.remove('text-on-surface-variant'); activeNum.classList.add('text-secondary'); }
+          if (activeIcon) { activeIcon.classList.remove('text-on-surface-variant'); activeIcon.classList.add('text-secondary'); }
+
+          eyebrowEl.textContent = data.eyebrow;
+          titleEl.textContent = data.title;
+          descEl.textContent = data.desc;
+          listEl.innerHTML = data.items.map(function (item) {
+            return '<li class="flex items-start gap-gutter-sm">' +
+              '<span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>' +
+              '<span data-design-text-token="body-md">' + item + '</span>' +
+              '</li>';
+          }).join('');
+        });
+      });
+
+      var form = document.getElementById('hero-check-form');
+      var successBox = document.getElementById('hero-check-success');
+      if (form && successBox) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          form.hidden = true;
+          successBox.hidden = false;
+        });
+      }
+
+      var scenarios = [
+        {
+          risk: 'Конкуренты копируют карточки и логотип или блокируют ваш магазин жалобой правообладателя.',
+          action: 'Проверяем бренд до отгрузки партии, подаём заявку для кабинета селлера, снимаем неправомерные блокировки и закрываем карточки подражателей.',
+          result: 'Итог: защищённые карточки и приоритет на бренд'
+        },
+        {
+          risk: 'Экспертиза находит похожее обозначение — можно потерять уплаченные пошлины и 6–8 месяцев времени.',
+          action: 'Выявляем конфликты на бесплатной проверке до подачи, подбираем точные классы МКТУ или готовим аргументированный ответ в ФИПС.',
+          result: 'Итог: снижение риска отказа ещё до подачи заявки'
+        },
+        {
+          risk: 'Конкурент требует компенсацию за использование сходного бренда или угрожает судом.',
+          action: 'Проводим сопоставительный анализ знаков, оцениваем реальность угрозы, готовим ответ на претензию или выстраиваем встречную защиту.',
+          result: 'Итог: сильная правовая позиция вместо штрафов'
+        },
+        {
+          risk: 'Партнёры используют бренд без договора, а софт не проходит в реестр отечественного ПО.',
+          action: 'Депонируем код в Роспатенте, оформляем лицензионные договоры, коммерческую концессию и пакет документов для Минцифры.',
+          result: 'Итог: чистые права для масштабирования и льгот'
+        }
+      ];
+
+      var scenarioTabs = document.querySelectorAll('.scenario-tab');
+      var riskEl = document.getElementById('scenario-risk');
+      var actionEl = document.getElementById('scenario-action');
+      var resultEl = document.getElementById('scenario-result');
+
+      scenarioTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var idx = parseInt(tab.getAttribute('data-scenario'), 10);
+          var item = scenarios[idx];
+          if (!item) return;
+
+          scenarioTabs.forEach(function (t) {
+            t.classList.remove('bg-surface-container-high', 'border-secondary');
+            t.classList.add('bg-surface-container-low', 'border-outline-variant');
+            var label = t.querySelector('span:first-child');
+            if (label) { label.classList.remove('text-secondary'); label.classList.add('text-on-surface-variant'); }
+          });
+
+          tab.classList.remove('bg-surface-container-low', 'border-outline-variant');
+          tab.classList.add('bg-surface-container-high', 'border-secondary');
+          var activeLabel = tab.querySelector('span:first-child');
+          if (activeLabel) { activeLabel.classList.remove('text-on-surface-variant'); activeLabel.classList.add('text-secondary'); }
+
+          if (riskEl) riskEl.textContent = item.risk;
+          if (actionEl) actionEl.textContent = item.action;
+          if (resultEl) resultEl.textContent = item.result;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

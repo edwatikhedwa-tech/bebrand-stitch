@@ -1,0 +1,1018 @@
+﻿<!DOCTYPE html><html lang="ru" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeBrand — Услуги и пошлины</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .hero-glow {
+      background:
+        radial-gradient(ellipse 65% 55% at 78% 28%, rgba(184, 37, 37, 0.24) 0%, rgba(184, 37, 37, 0.06) 45%, transparent 75%);
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Shared Sticky Header (active: Услуги и пошлины) -->
+    <header class="sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="index.html" class="flex items-center gap-gutter-sm shrink-0">
+          <svg viewBox="0 0 75 88" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-9 h-10 text-primary-container shrink-0" aria-hidden="true">
+            <path d="M18 67L10 61V10H65V61L37.5 81L25 72V22H42C48.5 22 53 26.5 53 33.5C53 40.5 48.5 45 42 45H25" stroke="currentColor" stroke-width="6.5" stroke-linejoin="miter" stroke-linecap="butt"></path>
+            <path d="M39 45L53 66" stroke="currentColor" stroke-width="6.5" stroke-linecap="butt"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface leading-none" data-design-text-token="title-md">BEBRAND</span>
+            <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Патентное бюро</span>
+          </div>
+        </a>
+
+        <nav aria-label="Основная навигация" class="flex items-center gap-gutter-lg">
+          <a href="#top" aria-current="page" class="font-label text-label-lg text-secondary transition-colors duration-state-change" data-design-text-token="label-lg">Услуги и пошлины</a>
+          <a href="company.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">О компании</a>
+          <a href="spravochnik.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Справочник</a>
+          <a href="contacts.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Контакты</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="tel:+79099815502" class="font-mono text-mono-md text-on-surface-variant hover:text-on-surface tabular-nums transition-colors duration-state-change" data-design-text-token="mono-md">+7 (909) 981-55-02</a>
+          <a href="index.html#hero-check" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-opacity duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">Заказать звонок</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Page Header + Search -->
+      <section class="relative border-b border-outline-variant">
+        <div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="relative max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+            <a href="index.html" class="font-label text-label-sm hover:text-on-surface" data-design-text-token="label-sm">Главная</a>
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">/</span>
+            <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Услуги и пошлины</span>
+          </div>
+
+          <div class="flex items-end justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+                Услуги и государственные пошлины
+              </h1>
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                6 ключевых направлений и 38 профильных услуг патентного бюро BeBrand: выберите категорию слева, чтобы раскрыть все подуслуги, сроки и ориентиры по пошлинам Роспатента.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm shrink-0">
+              <a href="#duties-overview" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container border border-outline-variant hover:border-secondary text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-secondary text-body-lg" aria-hidden="true">calculate</span>
+                <span data-design-text-token="label-lg">Калькулятор пошлин</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Search & Category Quick Pills -->
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm">
+            <div class="flex items-center gap-gutter-xs flex-wrap" id="category-pills">
+              <button type="button" data-cat-pill="trademarks" class="cat-pill bg-primary-container text-on-primary-container font-label text-label-sm px-gutter-sm py-gutter-xs rounded cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Товарные знаки (9)</span>
+              </button>
+              <button type="button" data-cat-pill="patents" class="cat-pill bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-sm px-gutter-sm py-gutter-xs rounded cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Патентование (11)</span>
+              </button>
+              <button type="button" data-cat-pill="disputes" class="cat-pill bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-sm px-gutter-sm py-gutter-xs rounded cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Судебные споры (5)</span>
+              </button>
+              <button type="button" data-cat-pill="contracts" class="cat-pill bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-sm px-gutter-sm py-gutter-xs rounded cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Договоры (7)</span>
+              </button>
+              <button type="button" data-cat-pill="design" class="cat-pill bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-sm px-gutter-sm py-gutter-xs rounded cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Дизайн (4)</span>
+              </button>
+              <button type="button" data-cat-pill="software" class="cat-pill bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-sm px-gutter-sm py-gutter-xs rounded cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Программы ЭВМ (2)</span>
+              </button>
+            </div>
+
+            <div class="relative flex items-center w-64 shrink-0">
+              <span class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant text-body-lg pointer-events-none" aria-hidden="true">search</span>
+              <input id="service-search" type="search" placeholder="Поиск по 38 услугам..." class="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline border border-outline-variant rounded pl-11 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main 2-Column Expandable Catalog -->
+      <section class="bg-surface border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin py-section">
+          <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Sticky Expandable Accordion Tree (6 Categories -> 38 Sub-Services) -->
+            <aside class="col-span-4 sticky top-24 flex flex-col gap-gutter-sm" aria-label="Дерево услуг">
+              <div class="flex items-center justify-between pb-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Каталог направлений</span>
+                <button type="button" id="toggle-all-btn" class="font-label text-label-sm text-on-surface-variant hover:text-secondary cursor-pointer transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Раскрыть все</span>
+                </button>
+              </div>
+
+              <div id="accordion-tree" class="flex flex-col gap-gutter-sm">
+                <!-- Populated by JS with accessible <details>/<summary> accordions -->
+              </div>
+            </aside>
+
+            <!-- Right Main Column: Active Service Card + Category Sub-Services Grid + Duties Overview -->
+            <div class="col-span-8 flex flex-col gap-gutter-xl">
+
+              <!-- Selected Service Detail Card -->
+              <article id="service-detail" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <span id="detail-category" class="font-label text-label-sm uppercase tracking-wider text-secondary bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded" data-design-text-token="label-sm">
+                    Товарные знаки
+                  </span>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">schedule</span>
+                    <span id="detail-timeline" class="font-label text-label-sm" data-design-text-token="label-sm">6–10 месяцев</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <h2 id="detail-title" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                    Регистрация товарного знака
+                  </h2>
+                  <p id="detail-desc" class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                    Полное сопровождение регистрации словесного, изобразительного или комбинированного обозначения в Роспатенте под ключ — от предварительного поиска по базам ФИПС до получения свидетельства.
+                  </p>
+                </div>
+
+                <!-- Price & Duty Metrics -->
+                <div class="grid grid-cols-2 gap-gutter-md">
+                  <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Услуги бюро BeBrand</span>
+                    <span id="detail-price" class="font-mono text-mono-lg text-secondary tabular-nums" data-design-text-token="mono-lg">от 25 000 ₽</span>
+                  </div>
+                  <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Госпошлина Роспатента</span>
+                    <span id="detail-duty" class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">от 35 000 ₽</span>
+                  </div>
+                </div>
+
+                <!-- What is included -->
+                <div class="border-t border-outline-variant pt-gutter-lg flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Что входит в работу</span>
+                  <ul id="detail-points" class="flex flex-col gap-gutter-sm text-body-md text-on-surface">
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md">Предварительная проверка обозначения по базам ФИПС и поданным заявкам</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md">Подбор оптимального перечня классов МКТУ и подготовка заявки</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md">Ответы на запросы и уведомления экспертизы ФИПС до выдачи свидетельства</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- CTAs -->
+                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                  <a href="index.html#hero-check" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-xl py-gutter-sm rounded hover:opacity-90 transition-opacity duration-state-change">
+                    <span data-design-text-token="label-lg">Обсудить задачу с экспертом</span>
+                  </a>
+                  <a href="#duties-overview" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high border border-outline-variant hover:border-secondary text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Рассчитать пошлину</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Sub-Services Cards Grid for Active Category / Search -->
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <h3 id="grid-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                    Все услуги раздела «Товарные знаки»
+                  </h3>
+                  <span id="grid-count" class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">9 услуг</span>
+                </div>
+
+                <div id="subservices-grid" class="grid grid-cols-2 gap-gutter-md">
+                  <!-- Populated dynamically by JS -->
+                </div>
+              </div>
+
+              <!-- Duties & Fees Overview -->
+              <section id="duties-overview" class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-lg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Государственные пошлины</span>
+                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                      Пошлины Роспатента
+                    </h3>
+                    <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Госпошлины уплачиваются напрямую в бюджет в два этапа: за регистрацию заявки и экспертизу, а затем за выдачу свидетельства или патента. Размер зависит от числа классов МКТУ или пунктов формулы.
+                    </p>
+                  </div>
+                  <a href="#duties-overview" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:opacity-90 shrink-0 transition-opacity duration-state-change">
+                    <span data-design-text-token="label-lg">Открыть калькулятор</span>
+                  </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-gutter-md pt-gutter-xs">
+                  <div class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Товарный знак (базово)</span>
+                    <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">от 35 000 ₽</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Подача, экспертиза и свидетельство за 1 класс МКТУ</span>
+                  </div>
+                  <div class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Патент на изобретение</span>
+                    <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">от 28 000 ₽</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Действуют льготы для субъектов МСП, авторов и вузов</span>
+                  </div>
+                  <div class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Программа для ЭВМ</span>
+                    <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">5 000 ₽</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Единая пошлина за регистрацию и выдачу свидетельства</span>
+                  </div>
+                </div>
+              </section>
+
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer id="contacts" class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Санкт-Петербург</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Исполнитель: ИП Тихомиров Э.Ю.</span>
+            <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">ИНН: 532202787073</span>
+            <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">ОГРНИП: 322784700083659</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Услуги</span>
+            <a href="#top" class="font-body text-body-md text-secondary" data-design-text-token="body-md">Товарные знаки</a>
+            <a href="#top" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Патентование</a>
+            <a href="#top" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Программы для ЭВМ и реестр ПО</a>
+            <a href="#top" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Договоры и франшиза</a>
+            <a href="#top" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Защита прав и споры</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Информация</span>
+            <a href="#duties-overview" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Цены и пошлины</a>
+            <a href="index.html#process" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">О компании</a>
+            <a href="spravochnik.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Справочник</a>
+            <a href="contacts.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Контакты</a>
+            <a href="#contacts" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Политика обработки данных</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Контакты</span>
+            <a href="tel:+79099815502" class="font-mono text-mono-md text-on-surface hover:text-secondary tabular-nums" data-design-text-token="mono-md">+7 (909) 981-55-02</a>
+            <a href="tel:+79030978652" class="font-mono text-mono-md text-on-surface hover:text-secondary tabular-nums" data-design-text-token="mono-md">+7 (903) 097-86-52</a>
+            <a href="mailto:s.tihomirova@be-brand.ru" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">s.tihomirova@be-brand.ru</a>
+            <a href="https://t.me/JustBeachBum" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Telegram · @JustBeachBum</a>
+            <a href="https://vk.ru/be_brand_spb" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">ВКонтакте</a>
+          </div>
+        </div>
+
+        <div class="border-t border-outline-variant pt-gutter-lg">
+          <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+            © 2026 BeBrand. Информация на сайте носит справочный характер и не является публичной офертой. Госпошлины оплачиваются отдельно от услуг бюро; актуальную сумму проверяйте перед оплатой.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var catalog = [
+        {
+          id: 'trademarks',
+          name: 'Товарные знаки',
+          items: [
+            {
+              title: 'Регистрация товарного знака',
+              timeline: '6–10 месяцев',
+              price: 'от 25 000 ₽',
+              duty: 'от 35 000 ₽',
+              desc: 'Полное сопровождение регистрации словесного, изобразительного или комбинированного обозначения в Роспатенте под ключ.',
+              points: [
+                'Предварительная проверка обозначения по базам ФИПС и поданным заявкам',
+                'Подбор оптимального перечня классов МКТУ и подготовка заявки',
+                'Ответы на запросы и уведомления экспертизы ФИПС до выдачи свидетельства'
+              ]
+            },
+            {
+              title: 'Ускоренная регистрация товарного знака',
+              timeline: '2–3 месяца',
+              price: 'от 45 000 ₽',
+              duty: 'от 35 000 ₽ + поиск',
+              desc: 'Сокращение сроков экспертизы за счёт официального информационного поиска ФИПС и приоритетного ведения заявки.',
+              points: [
+                'Проведение официального ускоренного поиска по всем классам МКТУ',
+                'Сокращение срока рассмотрения заявки до 2 месяцев',
+                'Приоритетная подготовка ответов на возможные запросы эксперта'
+              ]
+            },
+            {
+              title: 'Международная регистрация товарного знака',
+              timeline: '12–18 месяцев',
+              price: 'от 40 000 ₽',
+              duty: 'по тарифам ВОИС',
+              desc: 'Защита бренда за рубежом по Мадридской системе ВОИС или через национальные патентные ведомства выбранных стран.',
+              points: [
+                'Подача единой международной заявки на базе российской заявки или знака',
+                'Расчёт индивидуальных пошлин ВОИС по каждой выбранной стране',
+                'Координация с зарубежными патентными поверенными при запросах'
+              ]
+            },
+            {
+              title: 'Продление срока действия товарного знака',
+              timeline: '1–2 месяца',
+              price: 'от 12 000 ₽',
+              duty: 'от 22 000 ₽',
+              desc: 'Своевременное продление исключительного права на товарный знак ещё на 10 лет, включая восстановление в льготный 6-месячный срок.',
+              points: [
+                'Проверка актуальности сведений о правообладателе в реестре ФИПС',
+                'Подготовка заявления и расчёт госпошлины за продление',
+                'Получение официального приложения к свидетельству о продлении'
+              ]
+            },
+            {
+              title: 'Проверка товарного знака',
+              timeline: '1–2 рабочих дня',
+              price: 'от 5 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Глубокий поиск тождественных и сходных до степени смешения обозначений среди зарегистрированных знаков и поданных заявок.',
+              points: [
+                'Анализ по фонетическому, семантическому и графическому критериям',
+                'Оценка абсолютных и относительных оснований для отказа по ст. 1483 ГК РФ',
+                'Письменный отчёт с рекомендациями по доработке знака'
+              ]
+            },
+            {
+              title: 'Подбор классов МКТУ',
+              timeline: '1 рабочий день',
+              price: 'от 4 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Точный подбор классов и формулировок товаров и услуг по актуальной редакции Международной классификации (МКТУ).',
+              points: [
+                'Определение профильных и смежных классов под реальную деятельность и планы',
+                'Оптимизация перечня для снижения суммы государственной пошлины',
+                'Проверка на конфликтующие знаки в выбранных классах'
+              ]
+            },
+            {
+              title: 'Внесение изменений в заявку и свидетельство',
+              timeline: '1–2 месяца',
+              price: 'от 9 000 ₽',
+              duty: 'от 3 000 ₽',
+              desc: 'Актуализация наименования, юридического адреса правообладателя или корректировка материалов поданной заявки в Роспатенте.',
+              points: [
+                'Подготовка ходатайства в ФИПС о внесении изменений',
+                'Контроль обновления записи в Государственном реестре',
+                'Получение официального уведомления или приложения к свидетельству'
+              ]
+            },
+            {
+              title: 'Регистрация НМПТ',
+              timeline: '8–12 месяцев',
+              price: 'от 55 000 ₽',
+              duty: 'от 14 000 ₽',
+              desc: 'Регистрация наименования места происхождения товара (НМПТ), чьи особые свойства определяются природными условиями региона.',
+              points: [
+                'Сбор доказательной базы и получение заключения профильного ведомства',
+                'Подготовка описания особых свойств товара и границ географического объекта',
+                'Полное сопровождение экспертизы в Роспатенте'
+              ]
+            },
+            {
+              title: 'Регистрация географического указания (ГУ)',
+              timeline: '6–10 месяцев',
+              price: 'от 45 000 ₽',
+              duty: 'от 14 000 ₽',
+              desc: 'Правовая охрана обозначения, идентифицирующего товар регионального происхождения с характерным качеством и репутацией.',
+              points: [
+                'Подготовка комплекта документов о связи характеристик товара с территорией',
+                'Подача заявки в Роспатент и ведение переписки с экспертизой',
+                'Внесение в реестр ГУ и получение свидетельства об исключительном праве'
+              ]
+            }
+          ]
+        },
+        {
+          id: 'patents',
+          name: 'Патентование',
+          items: [
+            {
+              title: 'Патент на изобретение',
+              timeline: '10–18 месяцев',
+              price: 'от 45 000 ₽',
+              duty: 'от 28 000 ₽',
+              desc: 'Защита нового технического решения, устройства, способа, вещества или штамма на срок до 20 лет.',
+              points: [
+                'Патентный поиск и оценка мировой новизны и изобретательского уровня',
+                'Составление формулы, описания и реферата по требованиям ФИПС',
+                'Сопровождение формальной экспертизы и экспертизы по существу'
+              ]
+            },
+            {
+              title: 'Патент на полезную модель',
+              timeline: '6–9 месяцев',
+              price: 'от 35 000 ₽',
+              duty: 'от 16 000 ₽',
+              desc: 'Быстрая правовая охрана конструктивного устройства на срок 10 лет с более мягкими требованиями к изобретательскому уровню.',
+              points: [
+                'Проверка новизны устройства по отечественным и международным базам',
+                'Разработка независимых пунктов формулы и комплекта чертежей',
+                'Полное делопроизводство в Роспатенте до получения патента'
+              ]
+            },
+            {
+              title: 'Патент на промышленный образец',
+              timeline: '6–10 месяцев',
+              price: 'от 30 000 ₽',
+              duty: 'от 15 000 ₽',
+              desc: 'Охрана внешнего вида изделия, упаковки, этикетки, мебели, одежды или графического интерфейса на срок до 25 лет.',
+              points: [
+                'Подготовка комплекта изображений изделия в нужных ракурсах',
+                'Проверка новизны и оригинальности дизайна по реестрам',
+                'Ведение переписки с экспертом ФИПС и получение патента'
+              ]
+            },
+            {
+              title: 'Ускоренная регистрация патента',
+              timeline: '3–5 месяцев',
+              price: 'от 60 000 ₽',
+              duty: 'по тарифу ФИПС',
+              desc: 'Ускоренное проведение экспертизы по существу через официальный информационный поиск Роспатента или программу PPH.',
+              points: [
+                'Подача ходатайства о проведении ускоренного поиска',
+                'Оперативная отработка предварительных запросов экспертизы',
+                'Сокращение срока получения охранного документа в 2–3 раза'
+              ]
+            },
+            {
+              title: 'Проверка патентной чистоты',
+              timeline: '10–15 рабочих дней',
+              price: 'от 40 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Оценка рисков нарушения действующих чужих патентов перед выводом продукта на рынок России или зарубежных стран.',
+              points: [
+                'Поиск действующих патентов по релевантным классам МПК',
+                'Сопоставительный анализ признаков вашего изделия с формулами конкурентов',
+                'Отчёт с оценкой рисков и вариантами обхода ограничений'
+              ]
+            },
+            {
+              title: 'Патентная экспертиза',
+              timeline: '7–10 рабочих дней',
+              price: 'от 30 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Независимое технико-юридическое заключение о факте использования патента в спорном изделии или об охраноспособности разработки.',
+              points: [
+                'Детальный разбор независимых и зависимых пунктов формулы',
+                'Анализ эквивалентных признаков при сопоставлении продуктов',
+                'Подготовка мотивированного заключения для переговоров или суда'
+              ]
+            },
+            {
+              title: 'Восстановление действия патента',
+              timeline: '2–3 месяца',
+              price: 'от 15 000 ₽',
+              duty: 'по тарифу ФИПС',
+              desc: 'Восстановление патента, прекратившего действие из-за пропуска срока уплаты годовой пошлины за поддержание.',
+              points: [
+                'Проверка соблюдения 3-летнего предельного срока восстановления',
+                'Расчёт восстановительной пошлины и подача ходатайства',
+                'Восстановление статуса действующего патента в реестре ФИПС'
+              ]
+            },
+            {
+              title: 'Поддержание патента в силе',
+              timeline: '5–10 рабочих дней',
+              price: 'от 5 000 ₽',
+              duty: 'по графику ФИПС',
+              desc: 'Контроль сроков и своевременная уплата ежегодных пошлин за поддержание действия патентов на весь срок охраны.',
+              points: [
+                'Календарный мониторинг сроков уплаты по всем патентам портфеля',
+                'Расчёт актуальной пошлины с учётом льгот правообладателя',
+                'Уведомление и подтверждение зачисления платежа в ФИПС'
+              ]
+            },
+            {
+              title: 'Внесение изменений в патент',
+              timeline: '1–2 месяца',
+              price: 'от 10 000 ₽',
+              duty: 'от 3 000 ₽',
+              desc: 'Исправление технических опечаток, смена адреса для переписки, сведений о правообладателе или составе авторов.',
+              points: [
+                'Подготовка заявления и подтверждающих документов',
+                'Подача комплекта материалов в Роспатент',
+                'Получение официального уведомления о внесении изменений'
+              ]
+            },
+            {
+              title: 'Патентные исследования по ГОСТ',
+              timeline: '15–20 рабочих дней',
+              price: 'от 50 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Оформление отчёта о патентных исследованиях строго по ГОСТ Р 15.011-96 для НИОКР, грантов и госзаказчиков.',
+              points: [
+                'Поиск по отечественным и международным патентным базам',
+                'Анализ уровня техники и тенденций развития направления',
+                'Оформление отчёта и патентного формуляра по стандарту ГОСТ'
+              ]
+            },
+            {
+              title: 'Международный патент (PCT / ЕАПО)',
+              timeline: '12–30 месяцев',
+              price: 'от 65 000 ₽',
+              duty: 'по тарифам ВОИС / ЕАПВ',
+              desc: 'Патентование разработки в Евразийском патентном ведомстве (ЕАПО) или подача международной заявки по системе PCT.',
+              points: [
+                'Выбор оптимальной стратегии: ЕАПО, PCT или прямая национальная подача',
+                'Подготовка заявки и перевод материалов на английский язык',
+                'Сопровождение перехода заявки в национальные фазы выбранных стран'
+              ]
+            }
+          ]
+        },
+        {
+          id: 'disputes',
+          name: 'Судебные споры',
+          items: [
+            {
+              title: 'Аннулирование товарного знака',
+              timeline: '4–8 месяцев',
+              price: 'от 60 000 ₽',
+              duty: 'от 13 500 ₽',
+              desc: 'Прекращение правовой охраны чужого знака вследствие неиспользования в течение 3 лет или оспаривание регистрации в ППС.',
+              points: [
+                'Анализ оснований: неиспользование, сходство, введение в заблуждение',
+                'Подготовка досудебного предложения правообладателю или возражения в ППС',
+                'Представительство в Палате по патентным спорам и Суде по интеллектуальным правам'
+              ]
+            },
+            {
+              title: 'Защита товарного знака в суде',
+              timeline: '3–9 месяцев',
+              price: 'от 55 000 ₽',
+              duty: 'по НК РФ',
+              desc: 'Пресечение незаконного использования бренда на маркетплейсах, сайтах и в офлайн-торговле, взыскание компенсации до 5 млн ₽.',
+              points: [
+                'Нотариальная или техническая фиксация факта нарушения исключительных прав',
+                'Направление мотивированной досудебной претензии нарушителю',
+                'Полное ведение дела в арбитражном суде до получения исполнительного листа'
+              ]
+            },
+            {
+              title: 'Представительство в Палате по патентным спорам',
+              timeline: '3–6 месяцев',
+              price: 'от 45 000 ₽',
+              duty: 'по тарифу ФИПС',
+              desc: 'Оспаривание отказов Роспатента в регистрации знака или патента, а также защита уже выданных охранных документов.',
+              points: [
+                'Анализ решения экспертизы и формирование правовой позиции',
+                'Подготовка возражения и доказательной базы (опросы, известность бренда)',
+                'Участие патентных поверенных в заседаниях коллегии ППС'
+              ]
+            },
+            {
+              title: 'Споры в ФАС (недобросовестная конкуренция)',
+              timeline: '2–5 месяцев',
+              price: 'от 50 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Пресечение копирования фирменного стиля, упаковки, названия или регистрации знака недобросовестным конкурентом.',
+              points: [
+                'Сбор доказательств смешения товаров и недобросовестности конкурента',
+                'Подготовка заявления в территориальное управление или центральный аппарат ФАС',
+                'Представительство интересов на заседаниях комиссии антимонопольного органа'
+              ]
+            },
+            {
+              title: 'Защита авторских прав',
+              timeline: '2–6 месяцев',
+              price: 'от 40 000 ₽',
+              duty: 'по НК РФ',
+              desc: 'Защита фотографий, текстов, дизайна, видеороликов и программного кода от неправомерного копирования и распространения.',
+              points: [
+                'Фиксация доказательств авторства и даты создания произведения',
+                'Блокировка контрафактного контента и досудебное урегулирование',
+                'Взыскание компенсации за нарушение авторских прав в суде'
+              ]
+            }
+          ]
+        },
+        {
+          id: 'contracts',
+          name: 'Договоры',
+          items: [
+            {
+              title: 'Разработка лицензионного договора',
+              timeline: '3–5 рабочих дней',
+              price: 'от 18 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Подготовка индивидуального договора на передачу права использования бренда, патента, ПО или контента.',
+              points: [
+                'Фиксация объёма прав, территории, срока и порядка выплаты роялти',
+                'Защита интересов лицензиара или лицензиата от налоговых и судебных рисков',
+                'Учёт требований Роспатента для последующей госрегистрации'
+              ]
+            },
+            {
+              title: 'Регистрация договора отчуждения ТЗ',
+              timeline: '2 месяца',
+              price: 'от 16 000 ₽',
+              duty: 'от 15 000 ₽',
+              desc: 'Официальная передача исключительного права на товарный знак новому владельцу через регистрацию распоряжения в ФИПС.',
+              points: [
+                'Проверка договора на соответствие требованиям ГК РФ и регламента ФИПС',
+                'Расчёт пошлины и подача заявления на регистрацию отчуждения',
+                'Контроль внесения нового правообладателя в Государственный реестр'
+              ]
+            },
+            {
+              title: 'Авторский договор (заказа / отчуждения)',
+              timeline: '2–4 рабочих дня',
+              price: 'от 15 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Юридически чистое оформление перехода прав на дизайн, код, тексты или логотип от подрядчика или сотрудника к компании.',
+              points: [
+                'Формулировка предмета, акта приёмки и момента перехода исключительных прав',
+                'Исключение рисков претензий со стороны дизайнеров и разработчиков',
+                'Согласование условий вознаграждения и конфиденциальности'
+              ]
+            },
+            {
+              title: 'Регистрация лицензионного договора',
+              timeline: '2 месяца',
+              price: 'от 16 000 ₽',
+              duty: 'от 15 000 ₽',
+              desc: 'Государственная регистрация предоставления права использования товарного знака или патента в Роспатенте.',
+              points: [
+                'Экспертиза текста договора или подготовка уведомления о состоявшемся распоряжении',
+                'Подача комплекта документов в ФИПС без необходимости раскрывать сумму сделки',
+                'Получение приложения к свидетельству о регистрации лицензии'
+              ]
+            },
+            {
+              title: 'Договор коммерческой концессии (франшиза)',
+              timeline: '2 месяца (с рег.)',
+              price: 'от 35 000 ₽',
+              duty: 'от 15 000 ₽',
+              desc: 'Комплексный договор франчайзинга на передачу бренда, стандартов работы, ноу-хау и деловой репутации партнёрам.',
+              points: [
+                'Разработка договора концессии и сопутствующих приложений по стандартам сети',
+                'Регистрация предоставления права в Роспатенте (обязательна по закону)',
+                'Закрепление условий паушального взноса, роялти и контроля качества'
+              ]
+            },
+            {
+              title: 'Договор уступки (отчуждения) патента',
+              timeline: '2 месяца',
+              price: 'от 18 000 ₽',
+              duty: 'от 5 000 ₽',
+              desc: 'Подготовка и государственная регистрация договора полной передачи прав на изобретение, полезную модель или промобразец.',
+              points: [
+                'Подготовка договора отчуждения патентных прав',
+                'Подача заявления в ФИПС и оплата пошлины со скидками при наличии оснований',
+                'Получение уведомления о регистрации нового патентообладателя'
+              ]
+            },
+            {
+              title: 'Депонирование авторских прав',
+              timeline: '1–3 рабочих дня',
+              price: 'от 8 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Фиксация приоритета и авторства на произведения науки, литературы, дизайна, архитектуры или сценарии до публикации.',
+              points: [
+                'Оформление экземпляра произведения и пакета сведений об авторе',
+                'Регистрация в реестре депонирования с выдачей свидетельства',
+                'Создание надёжного доказательства даты создания для возможных споров'
+              ]
+            }
+          ]
+        },
+        {
+          id: 'design',
+          name: 'Разработка товарного знака / дизайн',
+          items: [
+            {
+              title: 'Нейминг (разработка названия бренда)',
+              timeline: '7–10 рабочих дней',
+              price: 'от 35 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Создание охраноспособного названия компании или продукта с обязательной проверкой по базам товарных знаков ФИПС.',
+              points: [
+                'Разработка концепций с учётом позиционирования и целевой аудитории',
+                'Предварительная проверка каждого варианта на пригодность к регистрации',
+                'Передача исключительных прав на выбранное название по договору'
+              ]
+            },
+            {
+              title: 'Разработка логотипа',
+              timeline: '7–12 рабочих дней',
+              price: 'от 30 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Профессиональный дизайн уникального логотипа, готового к регистрации в Роспатенте в качестве изобразительного или комбинированного знака.',
+              points: [
+                'Проверка графических элементов на отсутствие сходства с чужими знаками',
+                'Подготовка нескольких дизайн-концепций и доработка выбранного варианта',
+                'Передача исходников в векторных форматах и авторских прав'
+              ]
+            },
+            {
+              title: 'Фирменный стиль и брендбук',
+              timeline: '14–21 рабочий день',
+              price: 'от 55 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Комплексная визуальная система бренда: палитра, типографика, паттерны, носители и правила использования в гайдлайне.',
+              points: [
+                'Разработка единой визуальной системы для цифровых и печатных носителей',
+                'Оформление деловой документации, упаковки и шаблонов презентаций',
+                'Передача подробного руководства по применению стиля (брендбук)'
+              ]
+            },
+            {
+              title: 'Редизайн логотипа',
+              timeline: '5–10 рабочих дней',
+              price: 'от 22 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Обновление устаревшего логотипа с сохранением узнаваемости бренда или адаптация графики для устранения сходства при регистрации.',
+              points: [
+                'Аудит текущего знака с точки зрения дизайна и требований ФИПС',
+                'Сохранение преемственности ключевых элементов и повышение читаемости',
+                'Подготовка файлов для печати, веба и подачи заявки в Роспатент'
+              ]
+            }
+          ]
+        },
+        {
+          id: 'software',
+          name: 'Программы для ЭВМ и базы данных',
+          items: [
+            {
+              title: 'Регистрация программы для ЭВМ и БД',
+              timeline: '1–2 месяца',
+              price: 'от 15 000 ₽',
+              duty: '5 000 ₽',
+              desc: 'Официальная регистрация исходного кода программного обеспечения, мобильного приложения или базы данных в Роспатенте.',
+              points: [
+                'Подготовка реферата, депонируемых фрагментов листинга кода и заявления',
+                'Подача комплекта документов в ФИПС в электронном виде',
+                'Получение государственного свидетельства о регистрации программы ЭВМ'
+              ]
+            },
+            {
+              title: 'Внесение в реестр отечественного ПО',
+              timeline: '1–3 месяца',
+              price: 'от 45 000 ₽',
+              duty: 'без пошлины',
+              desc: 'Включение программного продукта в Единый реестр российского ПО Минцифры для получения налоговых льгот и участия в госзакупках.',
+              points: [
+                'Аудит прав на код, стека технологий и исключение запрещённых зависимостей',
+                'Подготовка технической документации, инструкции по установке и сайта продукта',
+                'Сопровождение экспертизы Минцифры до включения записи в реестр'
+              ]
+            }
+          ]
+        }
+      ];
+
+      var activeCatId = 'trademarks';
+      var activeItemIdx = 0;
+
+      var treeEl = document.getElementById('accordion-tree');
+      var gridEl = document.getElementById('subservices-grid');
+      var gridHeading = document.getElementById('grid-heading');
+      var gridCount = document.getElementById('grid-count');
+      var searchInput = document.getElementById('service-search');
+      var toggleAllBtn = document.getElementById('toggle-all-btn');
+      var catPills = document.querySelectorAll('.cat-pill');
+
+      var dCat = document.getElementById('detail-category');
+      var dTime = document.getElementById('detail-timeline');
+      var dTitle = document.getElementById('detail-title');
+      var dDesc = document.getElementById('detail-desc');
+      var dPrice = document.getElementById('detail-price');
+      var dDuty = document.getElementById('detail-duty');
+      var dPoints = document.getElementById('detail-points');
+
+      function selectService(catId, itemIdx) {
+        activeCatId = catId;
+        activeItemIdx = itemIdx;
+        var cat = catalog.find(function (c) { return c.id === catId; });
+        if (!cat) return;
+        var item = cat.items[itemIdx] || cat.items[0];
+        if (!item) return;
+
+        dCat.textContent = cat.name;
+        dTime.textContent = item.timeline;
+        dTitle.textContent = item.title;
+        dDesc.textContent = item.desc;
+        dPrice.textContent = item.price;
+        dDuty.textContent = item.duty;
+        dPoints.innerHTML = item.points.map(function (p) {
+          return '<li class="flex items-start gap-gutter-sm">' +
+            '<span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>' +
+            '<span data-design-text-token="body-md">' + p + '</span>' +
+            '</li>';
+        }).join('');
+
+        updatePills();
+        renderTreeHighlight();
+        renderGrid();
+      }
+
+      function updatePills() {
+        catPills.forEach(function (pill) {
+          var id = pill.getAttribute('data-cat-pill');
+          if (id === activeCatId) {
+            pill.classList.remove('bg-surface-container', 'text-on-surface', 'border', 'border-outline-variant', 'hover:bg-surface-container-high');
+            pill.classList.add('bg-primary-container', 'text-on-primary-container');
+          } else {
+            pill.classList.remove('bg-primary-container', 'text-on-primary-container');
+            pill.classList.add('bg-surface-container', 'text-on-surface', 'border', 'border-outline-variant', 'hover:bg-surface-container-high');
+          }
+        });
+      }
+
+      function buildTree() {
+        treeEl.innerHTML = catalog.map(function (cat) {
+          var isOpen = cat.id === activeCatId ? ' open' : '';
+          var subHtml = cat.items.map(function (item, idx) {
+            return '<button type="button" data-tree-cat="' + cat.id + '" data-tree-idx="' + idx + '" class="tree-sub-btn w-full text-left px-gutter-md py-gutter-sm rounded flex items-center justify-between gap-gutter-sm font-body text-body-md transition-colors duration-state-change cursor-pointer">' +
+              '<span data-design-text-token="body-md">' + item.title + '</span>' +
+              '<span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">chevron_right</span>' +
+              '</button>';
+          }).join('');
+
+          return '<details data-acc-cat="' + cat.id + '"' + isOpen + ' class="bg-surface-container-low border border-outline-variant rounded-lg overflow-hidden">' +
+            '<summary class="px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm cursor-pointer hover:bg-surface-container transition-colors duration-state-change">' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + cat.name + '</span>' +
+                '<span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">(' + cat.items.length + ')</span>' +
+              '</div>' +
+              '<span class="material-symbols-outlined chevron-icon text-on-surface-variant transition-transform duration-state-change" aria-hidden="true">expand_more</span>' +
+            '</summary>' +
+            '<div class="border-t border-outline-variant p-gutter-xs flex flex-col gap-gutter-xs">' +
+              subHtml +
+            '</div>' +
+          '</details>';
+        }).join('');
+
+        treeEl.querySelectorAll('.tree-sub-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var cId = btn.getAttribute('data-tree-cat');
+            var idx = parseInt(btn.getAttribute('data-tree-idx'), 10);
+            if (searchInput.value) {
+              searchInput.value = '';
+            }
+            selectService(cId, idx);
+          });
+        });
+
+        renderTreeHighlight();
+      }
+
+      function renderTreeHighlight() {
+        treeEl.querySelectorAll('details').forEach(function (det) {
+          if (det.getAttribute('data-acc-cat') === activeCatId) {
+            det.open = true;
+          }
+        });
+
+        treeEl.querySelectorAll('.tree-sub-btn').forEach(function (btn) {
+          var cId = btn.getAttribute('data-tree-cat');
+          var idx = parseInt(btn.getAttribute('data-tree-idx'), 10);
+          var ic = btn.querySelector('.material-symbols-outlined');
+          if (cId === activeCatId && idx === activeItemIdx) {
+            btn.classList.add('bg-surface-container-high', 'text-secondary');
+            btn.classList.remove('text-on-surface-variant', 'hover:bg-surface-container');
+            if (ic) { ic.classList.add('text-secondary'); ic.classList.remove('text-outline'); }
+          } else {
+            btn.classList.remove('bg-surface-container-high', 'text-secondary');
+            btn.classList.add('text-on-surface-variant', 'hover:bg-surface-container');
+            if (ic) { ic.classList.remove('text-secondary'); ic.classList.add('text-outline'); }
+          }
+        });
+      }
+
+      function renderGrid() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var cards = [];
+
+        if (q) {
+          catalog.forEach(function (cat) {
+            cat.items.forEach(function (item, idx) {
+              var hay = (item.title + ' ' + item.desc + ' ' + cat.name).toLowerCase();
+              if (hay.indexOf(q) !== -1) {
+                cards.push({ catId: cat.id, catName: cat.name, idx: idx, item: item });
+              }
+            });
+          });
+          gridHeading.textContent = 'Результаты поиска';
+          gridCount.textContent = cards.length + ' услуг';
+        } else {
+          var cat = catalog.find(function (c) { return c.id === activeCatId; });
+          if (cat) {
+            cat.items.forEach(function (item, idx) {
+              cards.push({ catId: cat.id, catName: cat.name, idx: idx, item: item });
+            });
+            gridHeading.textContent = 'Все услуги раздела «' + cat.name + '»';
+            gridCount.textContent = cards.length + ' услуг';
+          }
+        }
+
+        if (cards.length === 0) {
+          gridEl.innerHTML = '<div class="col-span-2 bg-surface-container-low border border-outline-variant rounded-lg p-gutter-xl text-center">' +
+            '<p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">По вашему запросу услуги не найдены. Попробуйте изменить формулировку или выберите направление в каталоге слева.</p>' +
+            '</div>';
+          return;
+        }
+
+        gridEl.innerHTML = cards.map(function (entry) {
+          var isActive = (entry.catId === activeCatId && entry.idx === activeItemIdx);
+          var borderCls = isActive ? 'border-secondary bg-surface-container-high' : 'border-outline-variant bg-surface-container-low hover:bg-surface-container';
+          return '<button type="button" data-card-cat="' + entry.catId + '" data-card-idx="' + entry.idx + '" class="grid-service-card text-left border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change cursor-pointer ' + borderCls + '">' +
+            '<div class="flex flex-col gap-gutter-xs">' +
+              '<span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">' + entry.catName + '</span>' +
+              '<h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + entry.item.title + '</h4>' +
+              '<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">' + entry.item.desc + '</p>' +
+            '</div>' +
+            '<div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant w-full">' +
+              '<span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">' + entry.item.price + '</span>' +
+              '<span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">' + entry.item.timeline + '</span>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        gridEl.querySelectorAll('.grid-service-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            var cId = card.getAttribute('data-card-cat');
+            var idx = parseInt(card.getAttribute('data-card-idx'), 10);
+            selectService(cId, idx);
+            document.getElementById('service-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        });
+      }
+
+      catPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var cId = pill.getAttribute('data-cat-pill');
+          if (searchInput.value) searchInput.value = '';
+          selectService(cId, 0);
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', renderGrid);
+      }
+
+      var allExpanded = false;
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', function () {
+          allExpanded = !allExpanded;
+          treeEl.querySelectorAll('details').forEach(function (det) {
+            det.open = allExpanded;
+          });
+          toggleAllBtn.querySelector('span').textContent = allExpanded ? 'Свернуть все' : 'Раскрыть все';
+        });
+      }
+
+      buildTree();
+      selectService('trademarks', 0);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,465 @@
+﻿<!DOCTYPE html><html lang="ru" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeBrand — Справочник по интеллектуальной собственности</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .hero-glow {
+      background:
+        radial-gradient(ellipse 65% 55% at 78% 28%, rgba(184, 37, 37, 0.24) 0%, rgba(184, 37, 37, 0.06) 45%, transparent 75%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Shared Sticky Header (Matching BeBrandLandingDesktop verbatim, active: Справочник) -->
+    <header class="sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="index.html" class="flex items-center gap-gutter-sm shrink-0">
+          <svg viewBox="0 0 75 88" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-9 h-10 text-primary-container shrink-0" aria-hidden="true">
+            <path d="M18 67L10 61V10H65V61L37.5 81L25 72V22H42C48.5 22 53 26.5 53 33.5C53 40.5 48.5 45 42 45H25" stroke="currentColor" stroke-width="6.5" stroke-linejoin="miter" stroke-linecap="butt"></path>
+            <path d="M39 45L53 66" stroke="currentColor" stroke-width="6.5" stroke-linecap="butt"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface leading-none" data-design-text-token="title-md">BEBRAND</span>
+            <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Патентное бюро</span>
+          </div>
+        </a>
+
+        <nav aria-label="Основная навигация" class="flex items-center gap-gutter-lg">
+          <a href="uslugi.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Услуги и пошлины</a>
+          <a href="company.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">О компании</a>
+          <a href="#top" aria-current="page" class="font-label text-label-lg text-secondary transition-colors duration-state-change" data-design-text-token="label-lg">Справочник</a>
+          <a href="contacts.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Контакты</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="tel:+79099815502" class="font-mono text-mono-md text-on-surface-variant hover:text-on-surface tabular-nums transition-colors duration-state-change" data-design-text-token="mono-md">+7 (909) 981-55-02</a>
+          <!-- COMPONENT: button-primary -->
+          <a href="index.html#hero-check" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-opacity duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">Заказать звонок</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Page Header + Search & Category Filter -->
+      <section class="relative border-b border-outline-variant">
+        <div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="relative max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+            <a href="index.html" class="font-label text-label-sm hover:text-on-surface" data-design-text-token="label-sm">Главная</a>
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">/</span>
+            <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Справочник</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Справочник по интеллектуальной собственности
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Практические разборы о регистрации товарных знаков, классах МКТУ, патентном поиске и работе с базами ФИПС — простым языком.
+            </p>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Категории справочника">
+              <button type="button" data-filter="all" class="cat-btn bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-sm rounded cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Все статьи (8)</span>
+              </button>
+              <button type="button" data-filter="trademark" class="cat-btn bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-lg px-gutter-lg py-gutter-sm rounded cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Товарные знаки (5)</span>
+              </button>
+              <button type="button" data-filter="patent" class="cat-btn bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-lg px-gutter-lg py-gutter-sm rounded cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Патентование (3)</span>
+              </button>
+            </div>
+
+            <div class="relative flex items-center w-80">
+              <span class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant text-body-lg pointer-events-none" aria-hidden="true">search</span>
+              <input id="article-search" type="search" placeholder="Поиск по темам справочника..." class="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline border border-outline-variant rounded pl-11 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Directory + Live Article Preview -->
+      <section class="bg-surface border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin py-section">
+          <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Column: Categorized Article List -->
+            <div class="col-span-7 flex flex-col gap-gutter-xl">
+
+              <!-- Category 1: Товарные знаки -->
+              <div class="category-group flex flex-col gap-gutter-md" data-group="trademark">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Товарные знаки</h2>
+                  <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">05</span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <button type="button" data-article="0" class="article-item bg-surface-container-high border border-secondary rounded-md p-gutter-lg text-left flex items-start justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Расходы на регистрацию товарного знака: из чего складывается стоимость</h3>
+                      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Разбор всех этапов оплаты: госпошлины Роспатента, классы МКТУ и услуги сопровождения.</p>
+                    </div>
+                    <span class="material-symbols-outlined text-secondary shrink-0" aria-hidden="true">arrow_forward</span>
+                  </button>
+
+                  <button type="button" data-article="1" class="article-item bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md p-gutter-lg text-left flex items-start justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Что такое МКТУ: классификация товаров и услуг</h3>
+                      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Как правильно выбрать классы, чтобы защитить бизнес и не переплатить лишние пошлины.</p>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+                  </button>
+
+                  <button type="button" data-article="2" class="article-item bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md p-gutter-lg text-left flex items-start justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Как зарегистрировать товарный знак самостоятельно через Госуслуги</h3>
+                      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Пошаговый порядок подачи электронной заявки, требования к ЭЦП и частые ошибки.</p>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+                  </button>
+
+                  <button type="button" data-article="3" class="article-item bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md p-gutter-lg text-left flex items-start justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Неохраняемые элементы товарного знака: что нельзя зарегистрировать</h3>
+                      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Какие слова, символы и описательные термины Роспатент исключает из правовой охраны.</p>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+                  </button>
+
+                  <button type="button" data-article="4" class="article-item bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md p-gutter-lg text-left flex items-start justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Как продлить товарный знак в Роспатенте: сроки, документы и порядок действий</h3>
+                      <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">Когда подавать заявление на продление на следующие 10 лет и как не потерять знак.</p>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Category 2: Патентование -->
+              <div class="category-group flex flex-col gap-gutter-md" data-group="patent">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Патентование</h2>
+                  <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">03</span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <button type="button" data-article="5" class="article-item bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md p-gutter-lg text-left flex items-start justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Патентный поиск: зачем он нужен перед подачей заявки на патент</h3>
+                      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Как проверить мировую новизну разработки и избежать отказа экспертизы по существу.</p>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+                  </button>
+
+                  <button type="button" data-article="6" class="article-item bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md p-gutter-lg text-left flex items-start justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Виды патентов в России: что можно запатентовать и как получить патент</h3>
+                      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Отличия изобретения, полезной модели и промышленного образца по срокам и объёму охраны.</p>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+                  </button>
+
+                  <button type="button" data-article="7" class="article-item bg-surface-container-low hover:bg-surface-container-high border border-outline-variant rounded-md p-gutter-lg text-left flex items-start justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Патентная база ФИПС и открытые реестры: как найти информацию о патентах</h3>
+                      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Инструкция по работе с поисковой системой ФИПС и проверке статуса действующих патентов.</p>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Sticky Quick-Reader Panel -->
+            <aside class="col-span-5 sticky top-24">
+              <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span id="reader-category" class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Товарные знаки</span>
+                  <span id="reader-time" class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">5 мин чтения</span>
+                </div>
+
+                <h3 id="reader-title" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+                  Расходы на регистрацию товарного знака: из чего складывается стоимость
+                </h3>
+
+                <p id="reader-lead" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Итоговый бюджет регистрации складывается из обязательных государственных пошлин в Роспатент и работы патентных поверенных. Пошлины зависят от количества выбранных классов МКТУ и формата свидетельства.
+                </p>
+
+                <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Ключевые тезисы</span>
+                  <ul id="reader-points" class="flex flex-col gap-gutter-sm text-body-md text-on-surface">
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md">Первый этап (подача и экспертиза): от 17 000 ₽ за 1 класс МКТУ</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md">Второй этап (регистрация и электронное свидетельство): от 18 000 ₽</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md">Бумажное свидетельство оплачивается дополнительно (+3 000 ₽)</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+                  <a href="index.html#hero-check" class="w-full inline-flex items-center justify-center bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-md rounded hover:opacity-90 transition-opacity duration-state-change">
+                    <span data-design-text-token="label-lg">Проверить название бесплатно</span>
+                  </a>
+                  <a href="uslugi.html#duties-overview" class="w-full inline-flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg px-gutter-lg py-gutter-md rounded hover:bg-surface-container-highest transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Открыть калькулятор пошлин</span>
+                  </a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer (Matching BeBrandLandingDesktop verbatim) -->
+    <footer id="contacts" class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Санкт-Петербург</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Исполнитель: ИП Тихомиров Э.Ю.</span>
+            <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">ИНН: 532202787073</span>
+            <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">ОГРНИП: 322784700083659</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Услуги</span>
+            <a href="index.html#services" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Товарные знаки</a>
+            <a href="index.html#services" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Патентование</a>
+            <a href="index.html#services" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Программы для ЭВМ и реестр ПО</a>
+            <a href="index.html#services" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Договоры и франшиза</a>
+            <a href="index.html#services" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Защита прав и споры</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Информация</span>
+            <a href="uslugi.html#duties-overview" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Цены и пошлины</a>
+            <a href="index.html#process" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">О компании</a>
+            <a href="#top" class="font-body text-body-md text-secondary" data-design-text-token="body-md">Справочник</a>
+            <a href="contacts.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Контакты</a>
+            <a href="#contacts" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">Политика обработки данных</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Контакты</span>
+            <a href="tel:+79099815502" class="font-mono text-mono-md text-on-surface hover:text-secondary tabular-nums" data-design-text-token="mono-md">+7 (909) 981-55-02</a>
+            <a href="tel:+79030978652" class="font-mono text-mono-md text-on-surface hover:text-secondary tabular-nums" data-design-text-token="mono-md">+7 (903) 097-86-52</a>
+            <a href="mailto:s.tihomirova@be-brand.ru" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">s.tihomirova@be-brand.ru</a>
+            <a href="https://t.me/JustBeachBum" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Telegram · @JustBeachBum</a>
+            <a href="https://vk.ru/be_brand_spb" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">ВКонтакте</a>
+          </div>
+        </div>
+
+        <div class="border-t border-outline-variant pt-gutter-lg">
+          <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+            © 2026 BeBrand. Информация на сайте носит справочный характер и не является публичной офертой. Госпошлины оплачиваются отдельно от услуг бюро; актуальную сумму проверяйте перед оплатой.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var articles = [
+        {
+          category: 'Товарные знаки',
+          time: '5 мин чтения',
+          title: 'Расходы на регистрацию товарного знака: из чего складывается стоимость',
+          lead: 'Итоговый бюджет регистрации складывается из обязательных государственных пошлин в Роспатент и работы патентных поверенных. Пошлины зависят от количества выбранных классов МКТУ и формата свидетельства.',
+          points: [
+            'Первый этап (подача и экспертиза): от 17 000 ₽ за 1 класс МКТУ',
+            'Второй этап (регистрация и электронное свидетельство): от 18 000 ₽',
+            'Бумажное свидетельство оплачивается дополнительно (+3 000 ₽)'
+          ]
+        },
+        {
+          category: 'Товарные знаки',
+          time: '4 мин чтения',
+          title: 'Что такое МКТУ: классификация товаров и услуг',
+          lead: 'МКТУ включает 45 классов: с 1 по 34 — товары, с 35 по 45 — услуги. Товарный знак защищает бизнес только в тех классах, которые указаны в свидетельстве.',
+          points: [
+            'Первые 10 позиций внутри класса уже включены в базовую пошлину',
+            'За каждую позицию сверх лимита доплачивается 500 ₽',
+            'Нельзя добавить новые классы после подачи заявки — нужна новая заявка'
+          ]
+        },
+        {
+          category: 'Товарные знаки',
+          time: '6 мин чтения',
+          title: 'Как зарегистрировать товарный знак самостоятельно через Госуслуги',
+          lead: 'Подать заявку можно онлайн через личный кабинет на Госуслугах или сервис ФИПС при наличии усиленной квалифицированной электронной подписи (УКЭП).',
+          points: [
+            'Понадобится УКЭП руководителя, ИП или физического лица',
+            'Перед подачей важно проверить тождественные и сходные знаки',
+            'При запросе экспертизы даётся ограниченный срок на мотивированный ответ'
+          ]
+        },
+        {
+          category: 'Товарные знаки',
+          time: '4 мин чтения',
+          title: 'Неохраняемые элементы товарного знака: что нельзя зарегистрировать',
+          lead: 'Описательные слова, указания на вид товара, качество, место производства и общепринятые символы не получают монополии и включаются в знак как неохраняемые.',
+          points: [
+            'Нельзя монополизировать слова вроде «Кофе», «Обувь», «Экспресс» или «Премиум»',
+            'Неохраняемые элементы могут присутствовать в логотипе, но не запрещают их другим',
+            'Иногда лучше доработать название до подачи, чтобы знак стал сильным'
+          ]
+        },
+        {
+          category: 'Товарные знаки',
+          time: '3 мин чтения',
+          title: 'Как продлить товарный знак в Роспатенте: сроки, документы и порядок действий',
+          lead: 'Исключительное право на товарный знак действует 10 лет с даты подачи заявки и может продлеваться неограниченное число раз ещё на 10 лет.',
+          points: [
+            'Заявление подаётся в течение последнего года действия знака',
+            'При пропуске срока есть 6 месяцев льготного периода с доплатой',
+            'Своевременное продление сохраняет непрерывную защиту бренда'
+          ]
+        },
+        {
+          category: 'Патентование',
+          time: '5 мин чтения',
+          title: 'Патентный поиск: зачем он нужен перед подачей заявки на патент',
+          lead: 'Патентный поиск выявляет ближайшие мировые аналоги ещё до раскрытия сути разработки и уплаты основных пошлин.',
+          points: [
+            'Помогает оценить мировую новизну и изобретательский уровень',
+            'Позволяет скорректировать формулу изобретения до подачи в ФИПС',
+            'Снижает риск получения отказа после длительной экспертизы'
+          ]
+        },
+        {
+          category: 'Патентование',
+          time: '6 мин чтения',
+          title: 'Виды патентов в России: что можно запатентовать и как получить патент',
+          lead: 'В РФ действуют три основных вида патентов: на изобретение (до 20 лет), полезную модель (10 лет) и промышленный образец (до 25 лет).',
+          points: [
+            'Изобретение защищает техническое решение, способ или вещество',
+            'Полезная модель — устройство с более быстрой экспертизой',
+            'Промышленный образец охраняет дизайн изделия, упаковки или интерфейса'
+          ]
+        },
+        {
+          category: 'Патентование',
+          time: '4 мин чтения',
+          title: 'Патентная база ФИПС и открытые реестры: как найти информацию о патентах',
+          lead: 'Открытые реестры ФИПС и поисковая платформа Роспатента позволяют бесплатно проверять статус патентов, даты приоритета и правообладателей.',
+          points: [
+            'Поиск доступен по номеру документа, названию, МПК и автору',
+            'В реестре виден актуальный статус: действует патент или прекращён',
+            'Для глубокой проверки учитываются также международные базы (WIPO, Espacenet)'
+          ]
+        }
+      ];
+
+      var items = document.querySelectorAll('.article-item');
+      var catBtns = document.querySelectorAll('.cat-btn');
+      var groups = document.querySelectorAll('.category-group');
+      var searchInput = document.getElementById('article-search');
+
+      var rCat = document.getElementById('reader-category');
+      var rTime = document.getElementById('reader-time');
+      var rTitle = document.getElementById('reader-title');
+      var rLead = document.getElementById('reader-lead');
+      var rPoints = document.getElementById('reader-points');
+
+      items.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = parseInt(btn.getAttribute('data-article'), 10);
+          var art = articles[idx];
+          if (!art) return;
+
+          items.forEach(function (el) {
+            el.classList.remove('bg-surface-container-high', 'border-secondary');
+            el.classList.add('bg-surface-container-low', 'border-outline-variant');
+            var ic = el.querySelector('.material-symbols-outlined');
+            if (ic) { ic.classList.remove('text-secondary'); ic.classList.add('text-on-surface-variant'); }
+          });
+
+          btn.classList.remove('bg-surface-container-low', 'border-outline-variant');
+          btn.classList.add('bg-surface-container-high', 'border-secondary');
+          var activeIc = btn.querySelector('.material-symbols-outlined');
+          if (activeIc) { activeIc.classList.remove('text-on-surface-variant'); activeIc.classList.add('text-secondary'); }
+
+          rCat.textContent = art.category;
+          rTime.textContent = art.time;
+          rTitle.textContent = art.title;
+          rLead.textContent = art.lead;
+          rPoints.innerHTML = art.points.map(function (p) {
+            return '<li class="flex items-start gap-gutter-sm">' +
+              '<span class="material-symbols-outlined text-secondary text-body-md py-gutter-xs shrink-0" aria-hidden="true">check_circle</span>' +
+              '<span data-design-text-token="body-md">' + p + '</span>' +
+              '</li>';
+          }).join('');
+        });
+      });
+
+      var currentFilter = 'all';
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        groups.forEach(function (g) {
+          var gName = g.getAttribute('data-group');
+          var groupVisible = (currentFilter === 'all' || currentFilter === gName);
+          if (!groupVisible) {
+            g.hidden = true;
+            return;
+          }
+          var anyVisible = false;
+          g.querySelectorAll('.article-item').forEach(function (item) {
+            var text = item.textContent.toLowerCase();
+            var match = !q || text.indexOf(q) !== -1;
+            item.hidden = !match;
+            if (match) anyVisible = true;
+          });
+          g.hidden = !anyVisible;
+        });
+      }
+
+      catBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentFilter = btn.getAttribute('data-filter');
+          catBtns.forEach(function (b) {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container');
+            b.classList.add('bg-surface-container', 'text-on-surface', 'border', 'border-outline-variant');
+          });
+          btn.classList.remove('bg-surface-container', 'text-on-surface', 'border', 'border-outline-variant');
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>
