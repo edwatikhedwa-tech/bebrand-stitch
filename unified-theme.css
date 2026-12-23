@@ -45,6 +45,28 @@ footer#contacts {
   display: none !important;
 }
 
+/* Clean proportional tabular typography instead of wide Cyrillic monospace */
+.font-mono,
+.text-mono-lg,
+.text-mono-md {
+  font-family: "Manrope", system-ui, -apple-system, sans-serif !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
+.text-mono-lg {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.015em !important;
+  font-weight: 700 !important;
+}
+
+.text-mono-md {
+  font-size: 0.9375rem !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+  font-weight: 600 !important;
+}
+
 /* Unified glass card surfaces */
 .bg-surface-container,
 .bg-surface-container-low,
