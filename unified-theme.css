@@ -67,6 +67,11 @@ footer#contacts {
   font-weight: 600 !important;
 }
 
+.cat-pill {
+  border-radius: 0.75rem !important;
+  min-height: 3rem;
+}
+
 /* Unified glass card surfaces */
 .bg-surface-container,
 .bg-surface-container-low,
