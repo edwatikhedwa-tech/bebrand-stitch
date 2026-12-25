@@ -160,11 +160,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="grid grid-cols-12 gap-gutter-xl items-center">
             <!-- Left: Value proposition & trust -->
             <div class="col-span-7 flex flex-col gap-gutter-lg">
-              <div class="inline-flex items-center gap-gutter-sm self-start bg-surface-container border border-outline-variant rounded-full px-gutter-md py-gutter-xs">
-                <span class="material-symbols-outlined text-secondary text-body-md" aria-hidden="true">verified_user</span>
-                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Работаем с Роспатентом по всей России</span>
-              </div>
-
               <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
                 Регистрация товарных знаков и защита разработок
               </h1>
@@ -204,10 +199,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </div>
                   </label>
 
-                  <label class="flex items-start gap-2.5 text-xs leading-snug text-on-surface-variant cursor-pointer select-none">
-                    <input type="checkbox" checked required class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 bg-white/10 accent-[#B82525] cursor-pointer">
-                    <span>Согласен на обработку персональных данных</span>
-                  </label>
+                  <div class="flex flex-col gap-2">
+                    <label class="flex items-start gap-2.5 text-xs leading-snug text-on-surface-variant cursor-pointer select-none">
+                      <input type="checkbox" checked required class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 bg-white/10 accent-[#B82525] cursor-pointer">
+                      <span>Согласен на обработку персональных данных</span>
+                    </label>
+                    <label class="flex items-start gap-2.5 text-xs leading-snug text-on-surface-variant cursor-pointer select-none">
+                      <input type="checkbox" name="marketing_consent" class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 bg-white/10 accent-[#B82525] cursor-pointer">
+                      <span>Согласен на получение информационных и рекламных рассылок</span>
+                    </label>
+                  </div>
 
                   <!-- COMPONENT: button-with-icon -->
                   <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-lg py-gutter-md rounded hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-opacity duration-state-change ease-state-change cursor-pointer">

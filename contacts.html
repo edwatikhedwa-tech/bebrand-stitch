@@ -201,10 +201,16 @@
                   <textarea id="contact-note" rows="3" placeholder="Например: хотим зарегистрировать название бренда одежды по 25 классу МКТУ" class="w-full bg-surface-container-lowest border border-outline-variant focus:border-secondary focus:ring-0 rounded px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline"></textarea>
                 </div>
 
-                <label class="flex items-start gap-2.5 text-xs leading-snug text-on-surface-variant cursor-pointer select-none">
-                  <input type="checkbox" checked required class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 bg-white/10 accent-[#B82525] cursor-pointer">
-                  <span>Согласен на обработку персональных данных для связи по обращению</span>
-                </label>
+                <div class="flex flex-col gap-2">
+                  <label class="flex items-start gap-2.5 text-xs leading-snug text-on-surface-variant cursor-pointer select-none">
+                    <input type="checkbox" checked required class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 bg-white/10 accent-[#B82525] cursor-pointer">
+                    <span>Согласен на обработку персональных данных для связи по обращению</span>
+                  </label>
+                  <label class="flex items-start gap-2.5 text-xs leading-snug text-on-surface-variant cursor-pointer select-none">
+                    <input type="checkbox" name="marketing_consent" class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 bg-white/10 accent-[#B82525] cursor-pointer">
+                    <span>Согласен на получение информационных и рекламных рассылок</span>
+                  </label>
+                </div>
 
                 <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container font-label text-label-lg px-gutter-xl py-gutter-md rounded hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-opacity duration-state-change cursor-pointer">
                   <span data-design-text-token="label-lg">Заказать звонок</span>
