@@ -1,4 +1,8 @@
 /* Unified SideRays canvas + site-spb table, form & responsive layout */
+[hidden] {
+  display: none !important;
+}
+
 html {
   color-scheme: dark;
 }
