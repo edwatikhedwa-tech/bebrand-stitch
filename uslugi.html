@@ -95,31 +95,31 @@
           </div>
 
           <!-- Search & Category Quick Pills -->
-          <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm">
-            <div class="flex items-center gap-gutter-xs flex-wrap" id="category-pills">
-              <button type="button" data-cat-pill="trademarks" class="cat-pill bg-primary-container text-on-primary-container font-label text-label-sm px-gutter-sm py-gutter-xs rounded cursor-pointer transition-colors duration-state-change">
-                <span data-design-text-token="label-sm">Товарные знаки (9)</span>
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-gutter-sm">
+            <div class="flex items-center gap-2.5 flex-wrap" id="category-pills">
+              <button type="button" data-cat-pill="trademarks" class="cat-pill inline-flex items-center min-h-12 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-container font-label text-sm font-semibold shadow-[0_8px_24px_rgba(184,37,37,0.35)] cursor-pointer transition-all duration-state-change">
+                <span>Товарные знаки (9)</span>
               </button>
-              <button type="button" data-cat-pill="patents" class="cat-pill bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-sm px-gutter-sm py-gutter-xs rounded cursor-pointer transition-colors duration-state-change">
-                <span data-design-text-token="label-sm">Патентование (11)</span>
+              <button type="button" data-cat-pill="patents" class="cat-pill inline-flex items-center min-h-12 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface border border-white/15 hover:border-[#F9BC56]/60 hover:bg-surface-container-high font-label text-sm font-semibold cursor-pointer transition-all duration-state-change">
+                <span>Патентование (11)</span>
               </button>
-              <button type="button" data-cat-pill="disputes" class="cat-pill bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-sm px-gutter-sm py-gutter-xs rounded cursor-pointer transition-colors duration-state-change">
-                <span data-design-text-token="label-sm">Судебные споры (5)</span>
+              <button type="button" data-cat-pill="disputes" class="cat-pill inline-flex items-center min-h-12 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface border border-white/15 hover:border-[#F9BC56]/60 hover:bg-surface-container-high font-label text-sm font-semibold cursor-pointer transition-all duration-state-change">
+                <span>Судебные споры (5)</span>
               </button>
-              <button type="button" data-cat-pill="contracts" class="cat-pill bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-sm px-gutter-sm py-gutter-xs rounded cursor-pointer transition-colors duration-state-change">
-                <span data-design-text-token="label-sm">Договоры (7)</span>
+              <button type="button" data-cat-pill="contracts" class="cat-pill inline-flex items-center min-h-12 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface border border-white/15 hover:border-[#F9BC56]/60 hover:bg-surface-container-high font-label text-sm font-semibold cursor-pointer transition-all duration-state-change">
+                <span>Договоры (7)</span>
               </button>
-              <button type="button" data-cat-pill="design" class="cat-pill bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-sm px-gutter-sm py-gutter-xs rounded cursor-pointer transition-colors duration-state-change">
-                <span data-design-text-token="label-sm">Дизайн (4)</span>
+              <button type="button" data-cat-pill="design" class="cat-pill inline-flex items-center min-h-12 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface border border-white/15 hover:border-[#F9BC56]/60 hover:bg-surface-container-high font-label text-sm font-semibold cursor-pointer transition-all duration-state-change">
+                <span>Дизайн (4)</span>
               </button>
-              <button type="button" data-cat-pill="software" class="cat-pill bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-sm px-gutter-sm py-gutter-xs rounded cursor-pointer transition-colors duration-state-change">
-                <span data-design-text-token="label-sm">Программы ЭВМ (2)</span>
+              <button type="button" data-cat-pill="software" class="cat-pill inline-flex items-center min-h-12 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface border border-white/15 hover:border-[#F9BC56]/60 hover:bg-surface-container-high font-label text-sm font-semibold cursor-pointer transition-all duration-state-change">
+                <span>Программы ЭВМ (2)</span>
               </button>
             </div>
 
-            <div class="relative flex items-center w-64 shrink-0">
+            <div class="relative flex items-center w-full lg:w-72 shrink-0">
               <span class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant text-body-lg pointer-events-none" aria-hidden="true">search</span>
-              <input id="service-search" type="search" placeholder="Поиск по 38 услугам..." class="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline border border-outline-variant rounded pl-11 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+              <input id="service-search" type="search" placeholder="Поиск по 38 услугам..." class="w-full min-h-12 bg-surface-container-lowest text-on-surface placeholder:text-outline border border-outline-variant rounded-xl pl-11 pr-gutter-md py-2.5 font-body text-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
             </div>
           </div>
         </div>
@@ -295,7 +295,7 @@
             <a href="tel:+79099815502" class="font-mono text-mono-md text-on-surface hover:text-secondary tabular-nums" data-design-text-token="mono-md">+7 (909) 981-55-02</a>
             <a href="tel:+79030978652" class="font-mono text-mono-md text-on-surface hover:text-secondary tabular-nums" data-design-text-token="mono-md">+7 (903) 097-86-52</a>
             <a href="mailto:s.tihomirova@be-brand.ru" class="font-body text-body-md text-on-surface-variant hover:text-on-surface" data-design-text-token="body-md">s.tihomirova@be-brand.ru</a>
-            <a href="https://t.me/JustBeachBum" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Telegram · @JustBeachBum</a>
+            <a href="https://t.me/JustBeachBum" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">Telegram</a>
             <a href="https://vk.ru/be_brand_spb" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-secondary hover:underline" data-design-text-token="label-lg">ВКонтакте</a>
           </div>
         </div>
@@ -867,11 +867,11 @@
         catPills.forEach(function (pill) {
           var id = pill.getAttribute('data-cat-pill');
           if (!isSearching && id === activeCatId) {
-            pill.classList.remove('bg-surface-container', 'text-on-surface', 'border', 'border-outline-variant', 'hover:bg-surface-container-high');
-            pill.classList.add('bg-primary-container', 'text-on-primary-container');
+            pill.classList.remove('bg-surface-container', 'text-on-surface', 'border', 'border-white/15', 'hover:border-[#F9BC56]/60', 'hover:bg-surface-container-high');
+            pill.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-[0_8px_24px_rgba(184,37,37,0.35)]');
           } else {
-            pill.classList.remove('bg-primary-container', 'text-on-primary-container');
-            pill.classList.add('bg-surface-container', 'text-on-surface', 'border', 'border-outline-variant', 'hover:bg-surface-container-high');
+            pill.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-[0_8px_24px_rgba(184,37,37,0.35)]');
+            pill.classList.add('bg-surface-container', 'text-on-surface', 'border', 'border-white/15', 'hover:border-[#F9BC56]/60', 'hover:bg-surface-container-high');
           }
         });
       }
@@ -915,9 +915,23 @@
       }
 
       function renderTreeHighlight() {
+        var q = (searchInput && searchInput.value || '').trim().toLowerCase();
+        if (toggleAllBtn) {
+          toggleAllBtn.hidden = !q;
+        }
         treeEl.querySelectorAll('details').forEach(function (det) {
-          if (det.getAttribute('data-acc-cat') === activeCatId) {
-            det.open = true;
+          var catId = det.getAttribute('data-acc-cat');
+          if (q) {
+            var cat = catalog.find(function (c) { return c.id === catId; });
+            var hasMatch = cat && cat.items.some(function (item) {
+              return (item.title + ' ' + item.desc + ' ' + cat.name).toLowerCase().indexOf(q) !== -1;
+            });
+            det.hidden = !hasMatch;
+            if (hasMatch) det.open = true;
+          } else {
+            var isActiveCat = catId === activeCatId;
+            det.hidden = !isActiveCat;
+            if (isActiveCat) det.open = true;
           }
         });
 
@@ -945,6 +959,7 @@
           detailCard.hidden = Boolean(q);
         }
         updatePills();
+        renderTreeHighlight();
 
         if (q) {
           catalog.forEach(function (cat) {
@@ -1044,5 +1059,6 @@
 
   <script src="side-rays.js" defer></script>
 </body></html>
+
 
 
