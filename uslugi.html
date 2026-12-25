@@ -132,8 +132,8 @@
 
             <!-- Left Sticky Expandable Accordion Tree (6 Categories -> 38 Sub-Services) -->
             <aside class="col-span-4 sticky top-24 flex flex-col gap-gutter-sm" aria-label="Дерево услуг">
-              <div class="flex items-center justify-between pb-gutter-xs">
-                <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Каталог направлений</span>
+              <div id="tree-toolbar" hidden class="flex items-center justify-between pb-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Найдено в разделах</span>
                 <button type="button" id="toggle-all-btn" class="font-label text-label-sm text-on-surface-variant hover:text-secondary cursor-pointer transition-colors duration-state-change">
                   <span data-design-text-token="label-sm">Раскрыть все</span>
                 </button>
@@ -916,6 +916,10 @@
 
       function renderTreeHighlight() {
         var q = (searchInput && searchInput.value || '').trim().toLowerCase();
+        var treeToolbar = document.getElementById('tree-toolbar');
+        if (treeToolbar) {
+          treeToolbar.hidden = !q;
+        }
         if (toggleAllBtn) {
           toggleAllBtn.hidden = !q;
         }
