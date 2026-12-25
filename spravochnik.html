@@ -19,7 +19,7 @@
         radial-gradient(ellipse 65% 55% at 78% 28%, rgba(184, 37, 37, 0.24) 0%, rgba(184, 37, 37, 0.06) 45%, transparent 75%);
     }
   </style>
-  <link rel="stylesheet" href="unified-theme.css?v=2">
+  <link rel="stylesheet" href="unified-theme.css?v=3">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
   <meta name="description" content="Практические разборы о регистрации товарных знаков, классах МКТУ, патентном поиске и работе с базами ФИПС.">
@@ -452,6 +452,13 @@
         });
       });
 
+      function highlightArt(str, q) {
+        var safe = String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        if (!q) return safe;
+        var re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+        return safe.replace(re, '<mark class="bg-[#F9BC56] text-[#111116] rounded-[3px] px-0.5 font-semibold">$1</mark>');
+      }
+
       var currentFilter = 'all';
       function applyFilters() {
         var q = (searchInput.value || '').trim().toLowerCase();
@@ -468,9 +475,13 @@
           }
           var anyVisible = false;
           g.querySelectorAll('.article-item').forEach(function (item) {
+            var idx = parseInt(item.getAttribute('data-article'), 10);
+            var art = articles[idx];
             var text = item.textContent.toLowerCase();
             var match = !q || text.indexOf(q) !== -1;
             item.hidden = !match;
+            var h3 = item.querySelector('h3');
+            if (h3 && art) h3.innerHTML = highlightArt(art.title, q);
             if (match) {
               anyVisible = true;
               totalVisible++;
@@ -519,6 +530,7 @@
 
   <script src="side-rays.js" defer></script>
 </body></html>
+
 
 
 

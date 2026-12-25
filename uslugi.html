@@ -28,7 +28,7 @@
       transform: rotate(180deg);
     }
   </style>
-  <link rel="stylesheet" href="unified-theme.css?v=2">
+  <link rel="stylesheet" href="unified-theme.css?v=3">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
   <meta name="description" content="38 профильных услуг патентного бюро BeBrand по 6 направлениям: товарные знаки, патенты, споры, договоры, дизайн и ПО.">
@@ -914,6 +914,17 @@
         renderTreeHighlight();
       }
 
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function highlightText(str, q) {
+        var safe = escapeHtml(str);
+        if (!q) return safe;
+        var re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+        return safe.replace(re, '<mark class="bg-[#F9BC56] text-[#111116] rounded-[3px] px-0.5 font-semibold">$1</mark>');
+      }
+
       function renderTreeHighlight() {
         var q = (searchInput && searchInput.value || '').trim().toLowerCase();
         var treeToolbar = document.getElementById('tree-toolbar');
@@ -942,6 +953,12 @@
         treeEl.querySelectorAll('.tree-sub-btn').forEach(function (btn) {
           var cId = btn.getAttribute('data-tree-cat');
           var idx = parseInt(btn.getAttribute('data-tree-idx'), 10);
+          var catObj = catalog.find(function (c) { return c.id === cId; });
+          var itemObj = catObj && catObj.items[idx];
+          var labelSpan = btn.querySelector('span[data-design-text-token="body-md"]');
+          if (labelSpan && itemObj) {
+            labelSpan.innerHTML = highlightText(itemObj.title, q);
+          }
           var ic = btn.querySelector('.material-symbols-outlined');
           if (cId === activeCatId && idx === activeItemIdx) {
             btn.classList.add('bg-surface-container-high', 'text-secondary');
@@ -1007,9 +1024,9 @@
           var borderCls = isActive ? 'border-secondary bg-surface-container-high' : 'border-outline-variant bg-surface-container-low hover:bg-surface-container';
           return '<button type="button" data-card-cat="' + entry.catId + '" data-card-idx="' + entry.idx + '" class="grid-service-card text-left border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change cursor-pointer ' + borderCls + '">' +
             '<div class="flex flex-col gap-gutter-xs">' +
-              '<span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">' + entry.catName + '</span>' +
-              '<h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + entry.item.title + '</h4>' +
-              '<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">' + entry.item.desc + '</p>' +
+              '<span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">' + highlightText(entry.catName, q) + '</span>' +
+              '<h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + highlightText(entry.item.title, q) + '</h4>' +
+              '<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">' + highlightText(entry.item.desc, q) + '</p>' +
             '</div>' +
             '<div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant w-full">' +
               '<span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">' + entry.item.price + '</span>' +
@@ -1063,6 +1080,7 @@
 
   <script src="side-rays.js" defer></script>
 </body></html>
+
 
 
 
