@@ -18,6 +18,13 @@
       background:
         radial-gradient(ellipse 65% 55% at 78% 28%, rgba(184, 37, 37, 0.24) 0%, rgba(184, 37, 37, 0.06) 45%, transparent 75%);
     }
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
   </style>
   <link rel="stylesheet" href="unified-theme.css?v=3">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -112,7 +119,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
             <!-- Left Column: Categorized Article List -->
-            <div class="lg:col-span-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:pr-1 flex flex-col gap-gutter-lg">
+            <div class="lg:col-span-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto no-scrollbar flex flex-col gap-gutter-lg">
 
               <!-- Category 1: Товарные знаки -->
               <div class="category-group flex flex-col gap-gutter-sm" data-group="trademark">
