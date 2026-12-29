@@ -102,7 +102,7 @@ if ($storageAvailable && $dedupFile) {
             echo json_encode(['ok' => true, 'duplicate' => true, 'lead_id' => $existingId], JSON_UNESCAPED_UNICODE);
             exit;
         }
-        $dedupMap[$dedupKey] = ['ts' => $nowTs, 'lead_id' => $leadId];
+        // Перезаписываем только после очистки просроченных, сам ключ фиксируем только при успешной доставке
         ftruncate($fp, 0);
         rewind($fp);
         fwrite($fp, json_encode($dedupMap, JSON_UNESCAPED_UNICODE));
@@ -237,6 +237,24 @@ if (!$attempt['ok'] && !empty($attempt['retryable'])) {
 }
 
 $delivered = $attempt['ok'];
+
+if ($delivered && $storageAvailable && $dedupFile) {
+    $fp = fopen($dedupFile, 'c+');
+    if ($fp && flock($fp, LOCK_EX)) {
+        $content = stream_get_contents($fp);
+        $dedupMap = json_decode($content ?: '{}', true);
+        if (!is_array($dedupMap)) $dedupMap = [];
+        $dedupMap[$dedupKey] = ['ts' => $nowTs, 'lead_id' => $leadId];
+        ftruncate($fp, 0);
+        rewind($fp);
+        fwrite($fp, json_encode($dedupMap, JSON_UNESCAPED_UNICODE));
+        fflush($fp);
+        flock($fp, LOCK_UN);
+        fclose($fp);
+    } elseif ($fp) {
+        fclose($fp);
+    }
+}
 
 // 4. Гарантированное сохранение в закрытый журнал + очистка записей старше 30 дней
 $savedToJournal = false;
