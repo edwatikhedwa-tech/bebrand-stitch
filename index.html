@@ -721,8 +721,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (form && successBox) {
           form.addEventListener('submit', function (e) {
             e.preventDefault();
-            form.hidden = true;
-            successBox.hidden = false;
+            var btn = form.querySelector('button[type="submit"]');
+            var btnSpan = btn ? btn.querySelector('span') : null;
+            var origText = btnSpan ? btnSpan.textContent : '';
+            if (btn) btn.disabled = true;
+            if (btnSpan) btnSpan.textContent = 'Отправляем...';
+
+            var payload = {
+              source: 'Главная — Бесплатная проверка',
+              brand: (form.querySelector('input[name="brand"]').value || '').trim(),
+              goods: (form.querySelector('input[name="goods"]').value || '').trim(),
+              contact: (form.querySelector('input[name="contact"]').value || '').trim(),
+              marketing_consent: !!(form.querySelector('input[name="marketing_consent"]') && form.querySelector('input[name="marketing_consent"]').checked)
+            };
+
+            fetch('send-lead.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            })
+              .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+              .then(function (res) {
+                if (res.ok && res.data && res.data.ok) {
+                  form.hidden = true;
+                  successBox.hidden = false;
+                } else {
+                  alert('Не удалось отправить заявку. Пожалуйста, позвоните нам или напишите в Telegram.');
+                }
+              })
+              .catch(function () {
+                alert('Ошибка сети при отправке заявки. Пожалуйста, попробуйте ещё раз.');
+              })
+              .finally(function () {
+                if (btn) btn.disabled = false;
+                if (btnSpan && origText) btnSpan.textContent = origText;
+              });
           });
         }
         if (resetHeroBtn && form && successBox) {
@@ -759,19 +792,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <form id="hero-check-form" class="mt-5 flex flex-col gap-gutter-md">
       <label class="flex flex-col gap-gutter-xs">
         <span class="font-label text-label-lg text-on-surface">Название или бренд</span>
-        <input type="text" required placeholder="Например: Северная Верфь" class="w-full px-gutter-md py-gutter-sm font-body text-body-md">
+        <input type="text" name="brand" required placeholder="Например: Северная Верфь" class="w-full px-gutter-md py-gutter-sm font-body text-body-md">
       </label>
 
       <label class="flex flex-col gap-gutter-xs">
         <span class="font-label text-label-lg text-on-surface">Товары или услуги</span>
-        <input type="text" placeholder="Например: одежда, маркетплейсы, ПО" class="w-full px-gutter-md py-gutter-sm font-body text-body-md">
+        <input type="text" name="goods" placeholder="Например: одежда, маркетплейсы, ПО" class="w-full px-gutter-md py-gutter-sm font-body text-body-md">
       </label>
 
       <label class="flex flex-col gap-gutter-xs">
         <span class="font-label text-label-lg text-on-surface">Телефон или Telegram для ответа</span>
         <div class="relative flex items-center">
           <span class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant text-body-lg pointer-events-none" aria-hidden="true">call</span>
-          <input type="tel" required placeholder="+7 (900) 000-00-00" inputmode="tel" class="w-full pl-11 pr-gutter-md py-gutter-sm font-mono text-mono-md">
+          <input type="tel" name="contact" required placeholder="+7 (900) 000-00-00" inputmode="tel" class="w-full pl-11 pr-gutter-md py-gutter-sm font-mono text-mono-md">
         </div>
       </label>
 
