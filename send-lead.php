@@ -89,6 +89,7 @@ $dedupKey = hash('sha256', $dedupRaw);
 $storageAvailable = ($privateDir !== null);
 $dedupFile = $privateDir ? ($privateDir . '/dedup.json') : null;
 $journalFile = $privateDir ? ($privateDir . '/leads.jsonl') : null;
+$journalLockFile = $privateDir ? ($privateDir . '/journal.lock') : null;
 
 // Атомарное резервирование ключа: различаем done (подтверждённый дубль) и in_flight (ещё выполняется -> 409)
 function reserveDedupKey(?string $dedupFile, string $dedupKey, string $leadId, int $nowTs, bool &$storageOk): array {
@@ -304,9 +305,9 @@ if ($storageAvailable && $journalFile) {
         ],
         'data' => $data,
     ];
-    $jfp = fopen($journalFile, 'c+');
-    if ($jfp && flock($jfp, LOCK_EX)) {
-        $existing = stream_get_contents($jfp);
+    $lockFp = $journalLockFile ? fopen($journalLockFile, 'c+') : false;
+    if ($lockFp && flock($lockFp, LOCK_EX)) {
+        $existing = is_file($journalFile) ? (string)file_get_contents($journalFile) : '';
         $linesArr = $existing !== '' ? explode("\n", trim($existing)) : [];
         $cutoff = $nowTs - (30 * 86400);
         $kept = [];
@@ -319,10 +320,10 @@ if ($storageAvailable && $journalFile) {
         }
         $kept[] = json_encode($recordArr, JSON_UNESCAPED_UNICODE);
         $savedToJournal = atomicWriteLines($journalFile, $kept);
-        flock($jfp, LOCK_UN);
-        fclose($jfp);
+        flock($lockFp, LOCK_UN);
+        fclose($lockFp);
     } else {
-        if ($jfp) fclose($jfp);
+        if ($lockFp) fclose($lockFp);
     }
 }
 

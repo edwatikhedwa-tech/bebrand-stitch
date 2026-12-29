@@ -16,28 +16,44 @@ $privateDir = __DIR__;
 $configFile = $privateDir . '/lead-config.php';
 $helpersFile = $privateDir . '/lead-helpers.php';
 $journalFile = $privateDir . '/leads.jsonl';
+$journalLockFile = $privateDir . '/journal.lock';
+$cronLockFile = $privateDir . '/retry.lock';
+
+// Защита от одновременного запуска нескольких экземпляров retry-leads.php
+$cronFp = fopen($cronLockFile, 'c+');
+if (!$cronFp || !flock($cronFp, LOCK_EX | LOCK_NB)) {
+    if ($cronFp) fclose($cronFp);
+    echo json_encode(['already_running' => true, 'delivered' => 0, 'failed' => 0, 'skipped' => 0, 'still_pending' => 0, 'exhausted' => 0]) . "\n";
+    exit(0);
+}
 
 if (!is_file($configFile) || !is_file($helpersFile) || !is_file($journalFile)) {
-    echo json_encode(['delivered' => 0, 'failed' => 0, 'skipped' => 0, 'still_pending' => 0, 'exhausted' => 0]) . "\n";
+    flock($cronFp, LOCK_UN);
+    fclose($cronFp);
+    echo json_encode(['empty_queue' => true, 'delivered' => 0, 'failed' => 0, 'skipped' => 0, 'still_pending' => 0, 'exhausted' => 0]) . "\n";
     exit(0);
 }
 
 require_once $helpersFile;
 $config = require $configFile;
 if (!is_array($config)) {
+    flock($cronFp, LOCK_UN);
+    fclose($cronFp);
     exit(1);
 }
 
-// ШАГ А: Короткое чтение снимка кандидатов под LOCK_EX (не блокирует сеть!)
+// ШАГ А: Короткое чтение снимка под постоянной блокировкой journal.lock (не зависит от inode при rename!)
 $candidates = [];
-$jfp = fopen($journalFile, 'r');
-if (!$jfp || !flock($jfp, LOCK_SH)) {
-    if ($jfp) fclose($jfp);
+$lockFp = fopen($journalLockFile, 'c+');
+if (!$lockFp || !flock($lockFp, LOCK_EX)) {
+    if ($lockFp) fclose($lockFp);
+    flock($cronFp, LOCK_UN);
+    fclose($cronFp);
     exit(1);
 }
-$raw = stream_get_contents($jfp);
-flock($jfp, LOCK_UN);
-fclose($jfp);
+$raw = is_file($journalFile) ? (string)file_get_contents($journalFile) : '';
+flock($lockFp, LOCK_UN);
+fclose($lockFp);
 
 $lines = $raw !== '' ? explode("\n", trim($raw)) : [];
 foreach ($lines as $ln) {
@@ -60,7 +76,9 @@ $stats = [
 ];
 
 if (empty($candidates)) {
-    echo json_encode($stats, JSON_UNESCAPED_UNICODE) . "\n";
+    flock($cronFp, LOCK_UN);
+    fclose($cronFp);
+    echo json_encode(array_merge(['empty_queue' => true], $stats), JSON_UNESCAPED_UNICODE) . "\n";
     exit(0);
 }
 
@@ -182,10 +200,10 @@ foreach ($candidates as $row) {
     $updatesByLeadId[$leadId] = $row;
 }
 
-// ШАГ В: Короткое атомарное слияние результатов под LOCK_EX (не теряет новые заявки, пришедшие во время Шага Б!)
-$wfp = fopen($journalFile, 'c+');
-if ($wfp && flock($wfp, LOCK_EX)) {
-    $curRaw = stream_get_contents($wfp);
+// ШАГ В: Короткое атомарное слияние результатов под постоянной блокировкой journal.lock
+$wLockFp = fopen($journalLockFile, 'c+');
+if ($wLockFp && flock($wLockFp, LOCK_EX)) {
+    $curRaw = is_file($journalFile) ? (string)file_get_contents($journalFile) : '';
     $curLines = $curRaw !== '' ? explode("\n", trim($curRaw)) : [];
     $merged = [];
     foreach ($curLines as $ln) {
@@ -201,10 +219,12 @@ if ($wfp && flock($wfp, LOCK_EX)) {
         }
     }
     atomicWriteLines($journalFile, $merged);
-    flock($wfp, LOCK_UN);
-    fclose($wfp);
-} elseif ($wfp) {
-    fclose($wfp);
+    flock($wLockFp, LOCK_UN);
+    fclose($wLockFp);
+} elseif ($wLockFp) {
+    fclose($wLockFp);
 }
 
+flock($cronFp, LOCK_UN);
+fclose($cronFp);
 echo json_encode($stats, JSON_UNESCAPED_UNICODE) . "\n";
