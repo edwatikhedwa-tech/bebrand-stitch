@@ -729,6 +729,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             var payload = {
               source: 'Главная — Бесплатная проверка',
+              name: (form.querySelector('input[name="name"]').value || '').trim(),
               brand: (form.querySelector('input[name="brand"]').value || '').trim(),
               goods: (form.querySelector('input[name="goods"]').value || '').trim(),
               contact: (form.querySelector('input[name="contact"]').value || '').trim(),
@@ -790,6 +791,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
 
     <form id="hero-check-form" class="mt-5 flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface">Ваше имя</span>
+          <input type="text" name="name" required placeholder="Например: Алексей" class="w-full px-gutter-md py-gutter-sm font-body text-body-md">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface">Телефон или Telegram</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant text-body-lg pointer-events-none" aria-hidden="true">call</span>
+            <input type="tel" name="contact" required placeholder="+7 (900) 000-00-00" inputmode="tel" class="w-full pl-11 pr-gutter-md py-gutter-sm font-mono text-mono-md">
+          </div>
+        </label>
+      </div>
+
       <label class="flex flex-col gap-gutter-xs">
         <span class="font-label text-label-lg text-on-surface">Название или бренд</span>
         <input type="text" name="brand" required placeholder="Например: Северная Верфь" class="w-full px-gutter-md py-gutter-sm font-body text-body-md">
@@ -798,14 +814,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <label class="flex flex-col gap-gutter-xs">
         <span class="font-label text-label-lg text-on-surface">Товары или услуги</span>
         <input type="text" name="goods" placeholder="Например: одежда, маркетплейсы, ПО" class="w-full px-gutter-md py-gutter-sm font-body text-body-md">
-      </label>
-
-      <label class="flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-lg text-on-surface">Телефон или Telegram для ответа</span>
-        <div class="relative flex items-center">
-          <span class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant text-body-lg pointer-events-none" aria-hidden="true">call</span>
-          <input type="tel" name="contact" required placeholder="+7 (900) 000-00-00" inputmode="tel" class="w-full pl-11 pr-gutter-md py-gutter-sm font-mono text-mono-md">
-        </div>
       </label>
 
       <div class="flex flex-col gap-2.5">
