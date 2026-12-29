@@ -7,8 +7,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// 1. Определение закрытой директории вне публичной папки сайта
 function resolvePrivateDir(): ?string {
+    $envDir = getenv('BEBRAND_PRIVATE_DIR');
+    if ($envDir && is_dir($envDir) && is_writable($envDir)) {
+        return $envDir;
+    }
     $candidates = [
         dirname(__DIR__, 2) . '/private_leads',
         dirname(__DIR__) . '/private_leads',
@@ -18,17 +21,29 @@ function resolvePrivateDir(): ?string {
             return $dir;
         }
     }
-    // Локальная среда разработки (если вне public не существует)
-    $localFallback = getenv('BEBRAND_PRIVATE_DIR');
-    if ($localFallback && is_dir($localFallback) && is_writable($localFallback)) {
-        return $localFallback;
-    }
     return null;
 }
 
 $privateDir = resolvePrivateDir();
 
-// Загрузка конфигурации (приоритет — вне публичной директории)
+$helperCandidates = array_filter([
+    $privateDir ? $privateDir . '/lead-helpers.php' : null,
+    __DIR__ . '/scripts/lead-helpers.php',
+]);
+$helpersLoaded = false;
+foreach ($helperCandidates as $hf) {
+    if (is_file($hf) && is_readable($hf)) {
+        require_once $hf;
+        $helpersLoaded = true;
+        break;
+    }
+}
+if (!$helpersLoaded) {
+    http_response_code(500);
+    echo json_encode(['ok' => false, 'error' => 'Server helpers missing'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 $config = null;
 $configCandidates = array_filter([
     $privateDir ? $privateDir . '/lead-config.php' : null,
@@ -55,16 +70,9 @@ if (!is_array($data)) {
     $data = $_POST;
 }
 
-$source = trim((string)($data['source'] ?? 'Сайт be-brand-spb.ru'));
-$formId = trim((string)($data['form_id'] ?? ''));
-$serviceType = trim((string)($data['service_type'] ?? ''));
-$name = trim((string)($data['name'] ?? ''));
 $brand = trim((string)($data['brand'] ?? ''));
-$goods = trim((string)($data['goods'] ?? ''));
-$topic = trim((string)($data['topic'] ?? ''));
 $contact = trim((string)($data['contact'] ?? ''));
 $message = trim((string)($data['message'] ?? ''));
-$marketing = !empty($data['marketing_consent']) ? 'Да' : 'Нет';
 $requestId = trim((string)($data['request_id'] ?? ''));
 
 if ($contact === '') {
@@ -73,255 +81,276 @@ if ($contact === '') {
     exit;
 }
 
-// 2. Уникальный ID обращения и защита от дублей (окно 120 секунд)
-$dedupRaw = $requestId !== '' ? ('req:' . $requestId) : ('hash:' . mb_strtolower($contact . '|' . $brand . '|' . $message, 'UTF-8'));
-$dedupKey = hash('sha256', $dedupRaw);
 $nowTs = time();
 $leadId = 'bb-' . gmdate('Ymd-His', $nowTs + 3 * 3600) . '-' . substr(bin2hex(random_bytes(3)), 0, 6);
+$dedupRaw = $requestId !== '' ? ('req:' . $requestId) : ('hash:' . mb_strtolower($contact . '|' . $brand . '|' . $message, 'UTF-8'));
+$dedupKey = hash('sha256', $dedupRaw);
 
 $storageAvailable = ($privateDir !== null);
 $dedupFile = $privateDir ? ($privateDir . '/dedup.json') : null;
 $journalFile = $privateDir ? ($privateDir . '/leads.jsonl') : null;
 
-if ($storageAvailable && $dedupFile) {
+// Атомарное резервирование ключа: различаем done (подтверждённый дубль) и in_flight (ещё выполняется -> 409)
+function reserveDedupKey(?string $dedupFile, string $dedupKey, string $leadId, int $nowTs, bool &$storageOk): array {
+    if (!$dedupFile) return ['state' => 'proceed'];
     $fp = fopen($dedupFile, 'c+');
-    if ($fp && flock($fp, LOCK_EX)) {
-        $content = stream_get_contents($fp);
-        $dedupMap = json_decode($content ?: '{}', true);
-        if (!is_array($dedupMap)) $dedupMap = [];
-        // Очистка устаревших ключей (> 120 сек)
-        foreach ($dedupMap as $k => $entry) {
-            if (($nowTs - (int)($entry['ts'] ?? 0)) > 120) {
-                unset($dedupMap[$k]);
-            }
+    if (!$fp || !flock($fp, LOCK_EX)) {
+        $storageOk = false;
+        if ($fp) fclose($fp);
+        return ['state' => 'proceed'];
+    }
+    $content = stream_get_contents($fp);
+    $map = json_decode($content ?: '{}', true);
+    if (!is_array($map)) $map = [];
+
+    foreach ($map as $k => $entry) {
+        $age = $nowTs - (int)($entry['ts'] ?? 0);
+        $st = $entry['status'] ?? 'done';
+        if (($st === 'in_flight' && $age > 30) || ($st !== 'in_flight' && $age > 120)) {
+            unset($map[$k]);
         }
-        if (isset($dedupMap[$dedupKey])) {
-            $existingId = $dedupMap[$dedupKey]['lead_id'] ?? $leadId;
-            flock($fp, LOCK_UN);
-            fclose($fp);
-            echo json_encode(['ok' => true, 'duplicate' => true, 'lead_id' => $existingId], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
-        // Перезаписываем только после очистки просроченных, сам ключ фиксируем только при успешной доставке
-        ftruncate($fp, 0);
-        rewind($fp);
-        fwrite($fp, json_encode($dedupMap, JSON_UNESCAPED_UNICODE));
-        fflush($fp);
+    }
+
+    if (isset($map[$dedupKey])) {
+        $existing = $map[$dedupKey];
+        $st = $existing['status'] ?? 'done';
+        $existingId = $existing['lead_id'] ?? $leadId;
         flock($fp, LOCK_UN);
         fclose($fp);
-    } else {
-        $storageAvailable = false;
-        if ($fp) fclose($fp);
+        if ($st === 'in_flight') {
+            return ['state' => 'in_flight', 'lead_id' => $existingId];
+        }
+        return ['state' => 'duplicate', 'lead_id' => $existingId];
     }
+
+    $map[$dedupKey] = ['ts' => $nowTs, 'lead_id' => $leadId, 'status' => 'in_flight'];
+    ftruncate($fp, 0);
+    rewind($fp);
+    if (fwrite($fp, json_encode($map, JSON_UNESCAPED_UNICODE)) === false) {
+        $storageOk = false;
+    }
+    fflush($fp);
+    flock($fp, LOCK_UN);
+    fclose($fp);
+    return ['state' => 'proceed'];
+}
+
+function finalizeDedupKey(?string $dedupFile, string $dedupKey, string $leadId, bool $anyDelivered, int $nowTs): void {
+    if (!$dedupFile) return;
+    $fp = fopen($dedupFile, 'c+');
+    if (!$fp || !flock($fp, LOCK_EX)) {
+        if ($fp) fclose($fp);
+        return;
+    }
+    $content = stream_get_contents($fp);
+    $map = json_decode($content ?: '{}', true);
+    if (!is_array($map)) $map = [];
+
+    if ($anyDelivered) {
+        $map[$dedupKey] = ['ts' => $nowTs, 'lead_id' => $leadId, 'status' => 'done'];
+    } else {
+        unset($map[$dedupKey]);
+    }
+    ftruncate($fp, 0);
+    rewind($fp);
+    fwrite($fp, json_encode($map, JSON_UNESCAPED_UNICODE));
+    fflush($fp);
+    flock($fp, LOCK_UN);
+    fclose($fp);
+}
+
+$dedupRes = reserveDedupKey($dedupFile, $dedupKey, $leadId, $nowTs, $storageAvailable);
+if ($dedupRes['state'] === 'in_flight') {
+    http_response_code(409);
+    echo json_encode([
+        'ok' => false,
+        'in_flight' => true,
+        'error' => 'Заявка уже отправляется, дождитесь ответа',
+        'lead_id' => $dedupRes['lead_id'],
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+if ($dedupRes['state'] === 'duplicate') {
+    echo json_encode(['ok' => true, 'duplicate' => true, 'lead_id' => $dedupRes['lead_id']], JSON_UNESCAPED_UNICODE);
+    exit;
 }
 
 $attr = is_array($data['attribution'] ?? null) ? $data['attribution'] : [];
-$utmParts = [];
-foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid'] as $k) {
-    $v = trim((string)($attr[$k] ?? ''));
-    if ($v !== '') $utmParts[] = $k . '=' . $v;
-}
-$ymCid = trim((string)($attr['ym_client_id'] ?? ''));
-$firstPage = trim((string)($attr['first_landing_page'] ?? ''));
-$submitPage = trim((string)($attr['submit_page'] ?? ''));
-$firstRef = trim((string)($attr['first_referrer'] ?? ''));
+$text = buildMaxLeadText($data, $leadId, $nowTs);
 
-$lines = [
-    "📩 Новая заявка #{$leadId} с сайта be-brand-spb.ru",
-    'Форма: ' . $source . ($formId !== '' ? " ($formId)" : ''),
-];
-if ($serviceType !== '') $lines[] = 'Услуга: ' . $serviceType;
-if ($topic !== '')       $lines[] = 'Тема: ' . $topic;
-if ($name !== '')        $lines[] = 'Имя: ' . $name;
-if ($brand !== '')       $lines[] = 'Название/бренд: ' . $brand;
-if ($goods !== '')       $lines[] = 'Товары/услуги: ' . $goods;
-$lines[] = 'Контакт: ' . $contact;
-if ($message !== '')     $lines[] = 'Задача: ' . $message;
-$lines[] = 'Согласие на рассылку: ' . $marketing;
-if ($submitPage !== '')  $lines[] = 'Страница отправки: ' . $submitPage;
-if ($firstPage !== '' && $firstPage !== $submitPage) $lines[] = 'Страница входа: ' . $firstPage;
-if ($firstRef !== '' && $firstRef !== 'direct')      $lines[] = 'Источник: ' . $firstRef;
-if (!empty($utmParts))   $lines[] = 'Метки: ' . implode(', ', $utmParts);
-if ($ymCid !== '')       $lines[] = 'Метрика ClientID: ' . $ymCid;
-$lines[] = 'Время (МСК): ' . gmdate('d.m.Y H:i', $nowTs + 3 * 3600);
-$text = implode("\n", $lines);
+function sendToMax(array $config, string $text): array {
+    $chatId = $config['max_chat_id'] ?? '';
+    $token = $config['max_bot_token'] ?? '';
+    if ($chatId === '' || $token === '') {
+        return ['ok' => false, 'http' => 0, 'reason' => 'not_configured', 'retryable' => false];
+    }
+    $apiBase = rtrim((string)($config['max_api_base'] ?? 'https://platform-api.max.ru'), '/');
+    $url = $apiBase . '/messages?chat_id=' . urlencode((string)$chatId);
+    $payload = json_encode(['text' => $text], JSON_UNESCAPED_UNICODE);
+    $headers = ['Authorization: ' . $token, 'Content-Type: application/json; charset=utf-8'];
 
-// 3. Отправка в MAX Bot API со строгой проверкой контракта (message.body.mid) и контролируемым retry
-$chatId = $config['max_chat_id'] ?? '';
-$token = $config['max_bot_token'] ?? '';
-$apiBase = rtrim((string)($config['max_api_base'] ?? 'https://platform-api.max.ru'), '/');
-$url = $apiBase . '/messages?chat_id=' . urlencode((string)$chatId);
-$payload = json_encode(['text' => $text], JSON_UNESCAPED_UNICODE);
-
-function sendToMax(string $url, string $token, string $payload): array {
-    $httpCode = 0;
-    $respBody = '';
-    $errMsg = '';
-
-    if (function_exists('curl_init')) {
-        $ch = curl_init($url);
-        curl_setopt_array($ch, [
-            CURLOPT_POST => true,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_CONNECTTIMEOUT => 5,
-            CURLOPT_TIMEOUT => 10,
-            CURLOPT_HTTPHEADER => [
-                'Authorization: ' . $token,
-                'Content-Type: application/json; charset=utf-8',
-            ],
-            CURLOPT_POSTFIELDS => $payload,
-        ]);
-        $resp = curl_exec($ch);
-        $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        $errno = curl_errno($ch);
-        $errMsg = curl_error($ch);
-        curl_close($ch);
-        $respBody = is_string($resp) ? $resp : '';
-        if ($errno !== 0) {
-            return ['ok' => false, 'http' => $httpCode, 'reason' => 'transport_error', 'detail' => $errMsg, 'retryable' => true];
-        }
-    } else {
-        $ctx = stream_context_create([
-            'http' => [
-                'method' => 'POST',
-                'header' => "Authorization: {$token}\r\nContent-Type: application/json; charset=utf-8\r\n",
-                'content' => $payload,
-                'timeout' => 10,
-                'ignore_errors' => true,
-            ],
-        ]);
-        $resp = file_get_contents($url, false, $ctx);
-        $respBody = is_string($resp) ? $resp : '';
-        if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
-            $httpCode = (int)$m[1];
-        }
-        if ($httpCode === 0) {
-            return ['ok' => false, 'http' => 0, 'reason' => 'transport_error', 'detail' => 'No HTTP response', 'retryable' => true];
-        }
+    $res = httpRequestJson('POST', $url, $headers, $payload);
+    if (!$res['transport_ok']) {
+        return ['ok' => false, 'http' => $res['http'], 'reason' => 'transport_error', 'retryable' => true];
     }
-
-    if ($httpCode === 401 || $httpCode === 403) {
-        return ['ok' => false, 'http' => $httpCode, 'reason' => 'auth_error', 'detail' => $respBody, 'retryable' => false];
-    }
-    if ($httpCode === 429) {
-        return ['ok' => false, 'http' => 429, 'reason' => 'rate_limited', 'detail' => $respBody, 'retryable' => true];
-    }
-    if ($httpCode >= 500 || $httpCode === 0) {
-        return ['ok' => false, 'http' => $httpCode, 'reason' => 'server_error', 'detail' => $respBody, 'retryable' => true];
-    }
-    if ($httpCode < 200 || $httpCode >= 300) {
-        return ['ok' => false, 'http' => $httpCode, 'reason' => 'client_error', 'detail' => $respBody, 'retryable' => false];
-    }
-    if (trim($respBody) === '') {
-        return ['ok' => false, 'http' => $httpCode, 'reason' => 'empty_body', 'detail' => 'Empty 2xx body', 'retryable' => true];
-    }
-
-    $json = json_decode($respBody, true);
-    if (!is_array($json)) {
-        return ['ok' => false, 'http' => $httpCode, 'reason' => 'invalid_json', 'detail' => substr($respBody, 0, 200), 'retryable' => false];
-    }
-
-    // Официальный контракт MAX Bot API (POST /messages): должен присутствовать message.body.mid
+    $httpCode = $res['http'];
+    $body = $res['body'];
+    if ($httpCode === 401 || $httpCode === 403) return ['ok' => false, 'http' => $httpCode, 'reason' => 'auth_error', 'retryable' => false];
+    if ($httpCode === 429) return ['ok' => false, 'http' => 429, 'reason' => 'rate_limited', 'retryable' => true];
+    if ($httpCode >= 500 || $httpCode === 0) return ['ok' => false, 'http' => $httpCode, 'reason' => 'server_error', 'retryable' => true];
+    if ($httpCode < 200 || $httpCode >= 300) return ['ok' => false, 'http' => $httpCode, 'reason' => 'client_error', 'retryable' => false];
+    if (trim($body) === '') return ['ok' => false, 'http' => $httpCode, 'reason' => 'empty_body', 'retryable' => true];
+    $json = json_decode($body, true);
+    if (!is_array($json)) return ['ok' => false, 'http' => $httpCode, 'reason' => 'invalid_json', 'retryable' => false];
     $mid = $json['message']['body']['mid'] ?? null;
-    if (!is_string($mid) || trim($mid) === '') {
-        return ['ok' => false, 'http' => $httpCode, 'reason' => 'missing_mid', 'detail' => substr($respBody, 0, 200), 'retryable' => false];
-    }
-
+    if (!is_string($mid) || trim($mid) === '') return ['ok' => false, 'http' => $httpCode, 'reason' => 'missing_mid', 'retryable' => false];
     return ['ok' => true, 'http' => $httpCode, 'mid' => $mid];
 }
 
-$attempt = sendToMax($url, $token, $payload);
-if (!$attempt['ok'] && !empty($attempt['retryable'])) {
-    usleep(350000); // контролируемый повтор через 350 мс
-    $attempt = sendToMax($url, $token, $payload);
+function sendToBitrix24(array $config, array $data, string $leadId, string $text, array $attr): array {
+    $wh = trim((string)($config['b24_webhook_url'] ?? ''));
+    if ($wh === '') {
+        return ['ok' => false, 'http' => 0, 'status' => 'disabled', 'reason' => 'not_configured', 'retryable' => false, 'subscription_expired' => false];
+    }
+    $url = rtrim($wh, '/') . '/crm.lead.add.json';
+    $fields = buildB24LeadFields($config, $data, $leadId, $text, $attr);
+    $payload = json_encode(['fields' => $fields, 'params' => ['REGISTER_SONET_EVENT' => 'Y']], JSON_UNESCAPED_UNICODE);
+
+    $res = httpRequestJson('POST', $url, ['Content-Type: application/json; charset=utf-8'], $payload);
+    if (!$res['transport_ok']) {
+        return ['ok' => false, 'http' => $res['http'], 'status' => 'pending_retry', 'reason' => 'transport_error', 'retryable' => true, 'subscription_expired' => false];
+    }
+    $http = $res['http'];
+    $body = $res['body'];
+    $json = json_decode($body, true);
+    $errCode = is_array($json) ? (string)($json['error'] ?? '') : '';
+    $subExpired = ($http === 401 || $http === 403 || stripos($errCode, 'EXPIRED') !== false || stripos($errCode, 'PAYMENT') !== false || stripos($errCode, 'SUBSCRIPTION') !== false || stripos($errCode, 'ACCESS_DENIED') !== false);
+
+    if ($http >= 200 && $http < 300 && is_array($json) && isset($json['result']) && is_numeric($json['result']) && (int)$json['result'] > 0) {
+        return ['ok' => true, 'http' => $http, 'status' => 'delivered', 'b24_lead_id' => (int)$json['result'], 'subscription_expired' => false];
+    }
+    $retryable = (!$subExpired && ($http === 429 || $http >= 500 || $http === 0 || trim($body) === ''));
+    return [
+        'ok' => false,
+        'http' => $http,
+        'status' => 'pending_retry',
+        'reason' => $errCode !== '' ? $errCode : ('http_' . $http),
+        'retryable' => $retryable,
+        'subscription_expired' => $subExpired,
+    ];
 }
 
-$delivered = $attempt['ok'];
-
-if ($delivered && $storageAvailable && $dedupFile) {
-    $fp = fopen($dedupFile, 'c+');
-    if ($fp && flock($fp, LOCK_EX)) {
-        $content = stream_get_contents($fp);
-        $dedupMap = json_decode($content ?: '{}', true);
-        if (!is_array($dedupMap)) $dedupMap = [];
-        $dedupMap[$dedupKey] = ['ts' => $nowTs, 'lead_id' => $leadId];
-        ftruncate($fp, 0);
-        rewind($fp);
-        fwrite($fp, json_encode($dedupMap, JSON_UNESCAPED_UNICODE));
-        fflush($fp);
-        flock($fp, LOCK_UN);
-        fclose($fp);
-    } elseif ($fp) {
-        fclose($fp);
+// Доставка в Битрикс24: при неопределённом ответе перед повтором проверяем crm.lead.list!
+$b24Attempts = 1;
+$b24Res = sendToBitrix24($config, $data, $leadId, $text, $attr);
+if (!$b24Res['ok'] && !empty($b24Res['retryable'])) {
+    usleep(300000);
+    $existingCheck = findExistingB24Lead($config, $leadId);
+    if (!empty($existingCheck['checked'])) {
+        if (!empty($existingCheck['found_id'])) {
+            $b24Res = ['ok' => true, 'http' => 200, 'status' => 'delivered', 'b24_lead_id' => (int)$existingCheck['found_id'], 'subscription_expired' => false];
+        } else {
+            $b24Attempts++;
+            $b24Res = sendToBitrix24($config, $data, $leadId, $text, $attr);
+        }
+    } else {
+        // Невозможно проверить наличие лида -> НЕ создаём дубль вслепую
+        $b24Res['reason'] = 'dedup_check_unavailable';
     }
 }
 
-// 4. Гарантированное сохранение в закрытый журнал + очистка записей старше 30 дней
+$maxText = $text;
+if (!empty($b24Res['ok'])) {
+    $maxText .= "\nБитрикс24: лид #" . $b24Res['b24_lead_id'];
+} elseif (!empty($b24Res['subscription_expired'])) {
+    $maxText .= "\n⚠️ Битрикс24: проверьте подписку BitrixGPT + Маркетплейс (" . $b24Res['reason'] . ")";
+} elseif (($b24Res['status'] ?? '') === 'pending_retry') {
+    $maxText .= "\n⚠️ Битрикс24: ошибка передачи (" . $b24Res['reason'] . "), сохранено в очередь";
+}
+
+$maxAttempts = 1;
+$maxRes = sendToMax($config, $maxText);
+if (!$maxRes['ok'] && !empty($maxRes['retryable'])) {
+    usleep(300000);
+    $maxAttempts++;
+    $maxRes = sendToMax($config, $maxText);
+}
+
+$anyDelivered = ($maxRes['ok'] || $b24Res['ok']);
+finalizeDedupKey($dedupFile, $dedupKey, $leadId, $anyDelivered, $nowTs);
+
+// Атомарная запись в закрытый журнал под коротким LOCK_EX + безопасная 30-дневная очистка
 $savedToJournal = false;
 if ($storageAvailable && $journalFile) {
-    $record = json_encode([
+    $recordArr = [
         'lead_id' => $leadId,
         'ts' => $nowTs,
-        'status' => $delivered ? 'delivered' : 'pending_retry',
-        'mid' => $attempt['mid'] ?? null,
-        'reason' => $delivered ? null : ($attempt['reason'] ?? 'unknown'),
-        'http' => $attempt['http'] ?? 0,
+        'max' => [
+            'status' => $maxRes['ok'] ? 'delivered' : 'pending_retry',
+            'mid' => $maxRes['mid'] ?? null,
+            'reason' => $maxRes['ok'] ? null : ($maxRes['reason'] ?? 'unknown'),
+            'http' => $maxRes['http'] ?? 0,
+            'attempts' => $maxAttempts,
+            'owner_notified' => false,
+        ],
+        'b24' => [
+            'status' => $b24Res['ok'] ? 'delivered' : ($b24Res['status'] ?? 'pending_retry'),
+            'lead_id' => $b24Res['b24_lead_id'] ?? null,
+            'reason' => $b24Res['ok'] ? null : ($b24Res['reason'] ?? 'unknown'),
+            'http' => $b24Res['http'] ?? 0,
+            'subscription_expired' => !empty($b24Res['subscription_expired']),
+            'attempts' => $b24Attempts,
+            'owner_notified' => false,
+        ],
         'data' => $data,
-    ], JSON_UNESCAPED_UNICODE) . "\n";
-
-    $written = file_put_contents($journalFile, $record, FILE_APPEND | LOCK_EX);
-    $savedToJournal = ($written !== false);
-
-    // Ограничение срока хранения ПДн: ротация/удаление записей старше 30 дней
-    if ($savedToJournal && is_file($journalFile) && filesize($journalFile) > 0) {
+    ];
+    $jfp = fopen($journalFile, 'c+');
+    if ($jfp && flock($jfp, LOCK_EX)) {
+        $existing = stream_get_contents($jfp);
+        $linesArr = $existing !== '' ? explode("\n", trim($existing)) : [];
         $cutoff = $nowTs - (30 * 86400);
-        $linesArr = file($journalFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-        if (is_array($linesArr)) {
-            $firstEntry = json_decode($linesArr[0] ?? '{}', true);
-            if (is_array($firstEntry) && isset($firstEntry['ts']) && (int)$firstEntry['ts'] < $cutoff) {
-                $kept = [];
-                foreach ($linesArr as $ln) {
-                    $row = json_decode($ln, true);
-                    if (is_array($row) && (int)($row['ts'] ?? $nowTs) >= $cutoff) {
-                        $kept[] = $ln;
-                    }
-                }
-                file_put_contents($journalFile, empty($kept) ? '' : implode("\n", $kept) . "\n", LOCK_EX);
+        $kept = [];
+        foreach ($linesArr as $ln) {
+            if ($ln === '') continue;
+            $row = json_decode($ln, true);
+            if (is_array($row) && (int)($row['ts'] ?? $nowTs) >= $cutoff) {
+                $kept[] = $ln;
             }
         }
+        $kept[] = json_encode($recordArr, JSON_UNESCAPED_UNICODE);
+        $savedToJournal = atomicWriteLines($journalFile, $kept);
+        flock($jfp, LOCK_UN);
+        fclose($jfp);
+    } else {
+        if ($jfp) fclose($jfp);
     }
 }
 
-// 5. Резервное уведомление владельца на почту при сбое доставки в MAX
-if (!$delivered) {
+if (!$maxRes['ok'] || !empty($b24Res['subscription_expired'])) {
     $notifyEmail = $config['owner_email'] ?? 's.tihomirova@be-brand.ru';
     if ($notifyEmail && function_exists('mail')) {
         $subj = '=?UTF-8?B?' . base64_encode("Резерв: заявка #{$leadId} с сайта be-brand-spb.ru") . '?=';
         $headers = "Content-Type: text/plain; charset=UTF-8\r\nFrom: no-reply@be-brand-spb.ru\r\n";
-        mail($notifyEmail, $subj, $text . "\n\nПричина сбоя MAX: " . ($attempt['reason'] ?? 'unknown'), $headers);
+        mail($notifyEmail, $subj, $maxText, $headers);
     }
 }
 
-if ($delivered) {
-    echo json_encode(['ok' => true, 'lead_id' => $leadId, 'mid' => $attempt['mid']], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
-if (!$savedToJournal) {
-    error_log("BeBrand lead {$leadId} failed MAX ({$attempt['reason']}) and failed private storage");
-    http_response_code(503);
+if ($anyDelivered) {
     echo json_encode([
-        'ok' => false,
-        'error' => 'Delivery and backup storage unavailable',
-        'reason' => $attempt['reason'],
+        'ok' => true,
+        'lead_id' => $leadId,
+        'max_ok' => $maxRes['ok'],
+        'b24_ok' => $b24Res['ok'],
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
+if (!$savedToJournal) {
+    error_log("BeBrand lead {$leadId} failed all channels and failed private storage");
+    http_response_code(503);
+    echo json_encode(['ok' => false, 'error' => 'Delivery and backup storage unavailable'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 http_response_code(502);
-echo json_encode([
-    'ok' => false,
-    'error' => 'MAX API delivery failed (saved to backup)',
-    'reason' => $attempt['reason'],
-    'lead_id' => $leadId,
-], JSON_UNESCAPED_UNICODE);
+echo json_encode(['ok' => false, 'error' => 'Delivery failed (saved to backup)', 'lead_id' => $leadId], JSON_UNESCAPED_UNICODE);
