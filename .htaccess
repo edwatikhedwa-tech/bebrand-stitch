@@ -1,7 +1,6 @@
 RewriteEngine On
 
-# 1. Единый основной домен без www и только HTTPS (301)
-RewriteCond %{HTTPS} !=on [OR]
+# 1. Единый основной домен без www (HTTP -> HTTPS уже делает Nginx панели)
 RewriteCond %{HTTP_HOST} ^www\.be-brand-spb\.ru$ [NC]
 RewriteRule ^(.*)$ https://be-brand-spb.ru/$1 [L,R=301]
 
