@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /send-lead.php
+Disallow: /lead-config.php
+Disallow: /code.html
+Disallow: /posts-review.html
+
+Host: https://be-brand-spb.ru
+Sitemap: https://be-brand-spb.ru/sitemap.xml

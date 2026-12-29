@@ -22,6 +22,8 @@ if (!is_array($data)) {
 }
 
 $source = trim((string)($data['source'] ?? 'Сайт be-brand-spb.ru'));
+$formId = trim((string)($data['form_id'] ?? ''));
+$serviceType = trim((string)($data['service_type'] ?? ''));
 $name = trim((string)($data['name'] ?? ''));
 $brand = trim((string)($data['brand'] ?? ''));
 $goods = trim((string)($data['goods'] ?? ''));
@@ -29,6 +31,19 @@ $topic = trim((string)($data['topic'] ?? ''));
 $contact = trim((string)($data['contact'] ?? ''));
 $message = trim((string)($data['message'] ?? ''));
 $marketing = !empty($data['marketing_consent']) ? 'Да' : 'Нет';
+
+$attr = is_array($data['attribution'] ?? null) ? $data['attribution'] : [];
+$utmParts = [];
+foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid'] as $k) {
+    $v = trim((string)($attr[$k] ?? ''));
+    if ($v !== '') {
+        $utmParts[] = $k . '=' . $v;
+    }
+}
+$ymCid = trim((string)($attr['ym_client_id'] ?? ''));
+$firstPage = trim((string)($attr['first_landing_page'] ?? ''));
+$submitPage = trim((string)($attr['submit_page'] ?? ''));
+$firstRef = trim((string)($attr['first_referrer'] ?? ''));
 
 if ($contact === '') {
     http_response_code(400);
@@ -38,15 +53,21 @@ if ($contact === '') {
 
 $lines = [
     '📩 Новая заявка с сайта be-brand-spb.ru',
-    'Форма: ' . $source,
+    'Форма: ' . $source . ($formId !== '' ? " ($formId)" : ''),
 ];
-if ($topic !== '')   $lines[] = 'Тема: ' . $topic;
-if ($name !== '')    $lines[] = 'Имя: ' . $name;
-if ($brand !== '')   $lines[] = 'Название/бренд: ' . $brand;
-if ($goods !== '')   $lines[] = 'Товары/услуги: ' . $goods;
+if ($serviceType !== '') $lines[] = 'Услуга: ' . $serviceType;
+if ($topic !== '')       $lines[] = 'Тема: ' . $topic;
+if ($name !== '')        $lines[] = 'Имя: ' . $name;
+if ($brand !== '')       $lines[] = 'Название/бренд: ' . $brand;
+if ($goods !== '')       $lines[] = 'Товары/услуги: ' . $goods;
 $lines[] = 'Контакт: ' . $contact;
-if ($message !== '') $lines[] = 'Задача: ' . $message;
+if ($message !== '')     $lines[] = 'Задача: ' . $message;
 $lines[] = 'Согласие на рассылку: ' . $marketing;
+if ($submitPage !== '')  $lines[] = 'Страница отправки: ' . $submitPage;
+if ($firstPage !== '' && $firstPage !== $submitPage) $lines[] = 'Страница входа: ' . $firstPage;
+if ($firstRef !== '' && $firstRef !== 'direct')      $lines[] = 'Источник: ' . $firstRef;
+if (!empty($utmParts))   $lines[] = 'Метки: ' . implode(', ', $utmParts);
+if ($ymCid !== '')       $lines[] = 'Метрика ClientID: ' . $ymCid;
 $lines[] = 'Время (МСК): ' . gmdate('d.m.Y H:i', time() + 3 * 3600);
 
 $text = implode("\n", $lines);
@@ -92,7 +113,20 @@ if (function_exists('curl_init')) {
     }
 }
 
-if ($httpCode >= 200 && $httpCode < 300) {
+$delivered = ($httpCode >= 200 && $httpCode < 300);
+
+// Резервное сохранение при сбое доставки (защищено в .htaccess)
+if (!$delivered) {
+    $logEntry = json_encode([
+        'ts' => gmdate('c'),
+        'http' => $httpCode,
+        'err' => $curlErr ?: $respBody,
+        'data' => $data,
+    ], JSON_UNESCAPED_UNICODE) . "\n";
+    @file_put_contents(__DIR__ . '/leads-fallback.log', $logEntry, FILE_APPEND | LOCK_EX);
+}
+
+if ($delivered) {
     echo json_encode(['ok' => true], JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -102,5 +136,4 @@ echo json_encode([
     'ok' => false,
     'error' => 'MAX API error',
     'status' => $httpCode,
-    'detail' => $curlErr ?: $respBody,
 ], JSON_UNESCAPED_UNICODE);

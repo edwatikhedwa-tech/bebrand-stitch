@@ -1,0 +1,26 @@
+RewriteEngine On
+
+# 1. Единый основной домен без www и только HTTPS (301)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.be-brand-spb\.ru$ [NC]
+RewriteRule ^(.*)$ https://be-brand-spb.ru/$1 [L,R=301]
+
+# 2. Убираем дубль /index.html -> /
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://be-brand-spb.ru/ [L,R=301]
+
+# 3. Защита конфигурационного файла и резервного лога от прямого чтения
+<FilesMatch "^(lead-config\.php|leads-fallback\.log)$">
+  Require all denied
+</FilesMatch>
+
+# 4. Кэширование статических ресурсов
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+</IfModule>

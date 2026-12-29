@@ -110,13 +110,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link rel="stylesheet" href="unified-theme.css?v=3">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
+  <link rel="canonical" href="https://be-brand-spb.ru/">
+  <meta name="yandex-verification" content="8847ca1e4e370321">
+  <meta name="google-site-verification" content="32S-ZMuGYAOtGlhUseH1DMV_QGd-n16OPgcOJISNFZA">
   <meta name="description" content="Регистрация товарных знаков, патентование, защита на маркетплейсах, договоры и споры по всей России.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://be-brand-spb.ru/">
   <meta property="og:title" content="BeBrand — Регистрация товарных знаков и защита разработок">
   <meta property="og:description" content="Регистрация товарных знаков, патентование, защита на маркетплейсах, договоры и споры по всей России.">
-  <meta property="og:image" content="https://edwatikhedwa-tech.github.io/bebrand-stitch/og-image.png">
+  <meta property="og:image" content="https://be-brand-spb.ru/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LegalService",
+        "name": "BeBrand — Патентное бюро",
+        "url": "https://be-brand-spb.ru/",
+        "logo": "https://be-brand-spb.ru/favicon.svg",
+        "image": "https://be-brand-spb.ru/og-image.png",
+        "telephone": ["+7-909-981-55-02", "+7-903-097-86-52"],
+        "email": "s.tihomirova@be-brand.ru",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Санкт-Петербург",
+          "addressCountry": "RU"
+        },
+        "areaServed": "RU"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Сколько времени занимает регистрация товарного знака?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В стандартном порядке экспертиза в Роспатенте занимает 6–10 месяцев. При необходимости срок можно сократить до ~2 месяцев за счёт официального ускоренного поиска ФИПС."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что проверяется на бесплатной предварительной проверке?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Проверяются зарегистрированные товарные знаки и поданные заявки в базах ФИПС по нужным классам МКТУ, чтобы оценить риск отказа до уплаты госпошлин."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Работаете ли вы с регионами и дистанционно?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да, подача заявок в Роспатент ведётся электронно по всей России."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="bg-background text-on-background font-body antialiased">
   <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -721,6 +776,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (form && successBox) {
           form.addEventListener('submit', function (e) {
             e.preventDefault();
+            if (form.dataset.submitting === '1') return;
+            form.dataset.submitting = '1';
+
             var btn = form.querySelector('button[type="submit"]');
             var btnSpan = btn ? btn.querySelector('span') : null;
             var origText = btnSpan ? btnSpan.textContent : '';
@@ -729,11 +787,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             var payload = {
               source: 'Главная — Бесплатная проверка',
+              form_id: 'hero-check-form',
+              service_type: 'Проверка товарного знака',
               name: (form.querySelector('input[name="name"]').value || '').trim(),
               brand: (form.querySelector('input[name="brand"]').value || '').trim(),
               goods: (form.querySelector('input[name="goods"]').value || '').trim(),
               contact: (form.querySelector('input[name="contact"]').value || '').trim(),
-              marketing_consent: !!(form.querySelector('input[name="marketing_consent"]') && form.querySelector('input[name="marketing_consent"]').checked)
+              marketing_consent: !!(form.querySelector('input[name="marketing_consent"]') && form.querySelector('input[name="marketing_consent"]').checked),
+              attribution: window.bebrandGetAttribution ? window.bebrandGetAttribution() : {}
             };
 
             fetch('send-lead.php', {
@@ -741,19 +802,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
             })
-              .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+              .then(function (r) {
+                return r.text().then(function (txt) {
+                  var d = null;
+                  try { d = JSON.parse(txt); } catch (err) {}
+                  return { ok: r.ok, data: d };
+                });
+              })
               .then(function (res) {
-                if (res.ok && res.data && res.data.ok) {
+                if (res.ok && res.data && res.data.ok === true) {
+                  if (window.bebrandTrack) window.bebrandTrack('lead_submit_success', { form_id: 'hero-check-form' });
                   form.hidden = true;
                   successBox.hidden = false;
                 } else {
+                  if (window.bebrandTrack) window.bebrandTrack('lead_submit_error', { form_id: 'hero-check-form', reason: 'server_error' });
                   alert('Не удалось отправить заявку. Пожалуйста, позвоните нам или напишите в Telegram.');
                 }
               })
               .catch(function () {
+                if (window.bebrandTrack) window.bebrandTrack('lead_submit_error', { form_id: 'hero-check-form', reason: 'network_error' });
                 alert('Ошибка сети при отправке заявки. Пожалуйста, попробуйте ещё раз.');
               })
               .finally(function () {
+                form.dataset.submitting = '0';
                 if (btn) btn.disabled = false;
                 if (btnSpan && origText) btnSpan.textContent = origText;
               });
@@ -844,6 +915,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
   <script src="side-rays.js" defer></script>
+  <script src="analytics.js" defer></script>
 </body></html>
 
 
